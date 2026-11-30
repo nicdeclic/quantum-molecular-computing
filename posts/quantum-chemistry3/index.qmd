@@ -533,6 +533,10 @@ $$\text{Fork} = \{\text{Merge}^\mathbf{T}\}$$
 
 $$\text{Merge} = \{\text{Fork}^\mathbf{T}\}$$  
 
+Whenever an operation is perfectly bijective (such as a permutation or a unitary gate), the transposed-normalized operator corresponds strictly to the true mathematical inverse:  
+
+$$\text{Fork} = \text{Merge}^{-1}, \quad \text{Merge} = \text{Fork}^{-1}$$  
+
 * **Couplers** can likewise be expressed in matrix form:  
 
 ```{python}
@@ -681,6 +685,43 @@ display_inline(r"\text{Permute}_{[2, 0, 1]}", "=", P.to_katex(show_labels=True))
 ```
 
 The wiring clutter vanishes, allowing us to focus on the essential physics of gate transformations and resonant topological closures.  
+
+---
+
+## A Critical Warning on Reversibility: The Normalization Memory Loss
+
+One might be tempted to assume that applying transposition and row-normalization twice will always restore the original state: $\{\{M^\mathbf{T}\}^\mathbf{T}\} \stackrel{?}{=} M$.  
+
+**This is not always true.** Caution is required whenever non-uniform probabilities are involved.  
+
+To understand why, consider an open-ended molecule producing an asymmetrical probability output distribution across four states:  
+
+$$A = \begin{bmatrix} 1/3 & 0 & 2/3 & 0 \end{bmatrix}$$  
+
+Now, let us apply our backward operation $\{A^\mathbf{T}\}$:  
+1. **Transposition:** Turns the $1 \times 4$ row vector into a $4 \times 1$ column vector.  
+2. **Row Normalization:** Each row now contains only a single non-zero element. Because every non-zero row must sum strictly to 1, both $1/3$ and $2/3$ are independently scaled up to **$1.0$**:  
+
+$$\{A^\mathbf{T}\} = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \end{bmatrix}$$  
+
+Notice what just happened: **the relative statistical weights ($1/3$ vs $2/3$) were erased.** The operator preserved the *support* (which states are physically possible), but flattened the distribution.  
+
+If we now attempt to reverse the operation a second time to recover our starting state:  
+1. Transposing back yields the row vector $\begin{bmatrix} 1 & 0 & 1 & 0 \end{bmatrix}$.  
+2. Normalizing the row yields:  
+
+$$\{\{A^\mathbf{T}\}^\mathbf{T}\} = \begin{bmatrix} 1/2 & 0 & 1/2 & 0 \end{bmatrix} \neq A$$  
+
+The original state is **not** recovered!  
+
+This reveals a fundamental mathematical rule for our protobit matrices:  
+
+* **Pure Permutations and Uniform States:** If a transition matrix is bijective (a permutation matrix) or if all accessible paths share identical, uniform statistical weights, the backward operation is an exact, lossless inverse:  
+  $$\{M^\mathbf{T}\} = M^{-1}$$  
+
+* **Asymmetric Stochastic States:** Whenever a circuit produces unequal branching ratios (such as $1/3$ and $2/3$), the monolithic operation $\{M^\mathbf{T}\}$ acts as an **information-lossy projection**—it computes the backward *possibility*, but forgets the input priors.  
+
+In such cases, one cannot simply invert the output distribution globally. To compute the true backward physical probabilities, one must **decompose the molecule into its elementary primitive operators** (Forks, Merges, Gates) and propagate the state backward stage-by-stage.  
 
 ---
 

@@ -65,9 +65,7 @@ One of the most extraordinary properties of conjugated molecular networks is tha
 
 A chemical bond is simply a physical degree of freedom. It is strictly the observer who chooses to designate certain peripheral bonds as "inputs" (where boundary constraints are imposed) and others as "outputs" (where the resulting state is read).  
 
-Consequently, **there is zero difference in computational time between evaluating a function forward or inverting it backward.**  
-
-For a computer scientist accustomed to classical, sequential algorithmic complexity—where multiplying two numbers takes microseconds while factoring them can take millennia—this realization is deeply counterintuitive, almost disorienting.  
+Consequently, **there is zero difference in computational time between evaluating a function forward or evaluating it backward.**  
 
 ### Physical Compute Time: Bounded by Molecular Diameter
 
