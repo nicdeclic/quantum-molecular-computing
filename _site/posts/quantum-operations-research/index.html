@@ -244,7 +244,7 @@ window.Quarto = {
 </div>
 <hr>
 <p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
-<div id="4079f4eb" class="cell" data-execution_count="1">
+<div id="8f20d04c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -284,9 +284,29 @@ Relational boolean operators (<span class="math inline">\(&lt;, &gt;, \le, \ge, 
 </ul>
 <p>This organization mirrors the Arithmetic Logic Units (ALUs) of a conventional microprocessor, but with a fundamental architectural divergence. In a von Neumann CPU, a centralized ALU executes instructions sequentially over successive clock cycles. In the Conjugated Carbon Computing (CCC) paradigm, we trade execution time for physical area. Rather than cycling data through a single bottleneck, we replicate operators wherever mathematical relationships demand them.</p>
 <hr>
+<section id="grasping-the-paradigm-shift" class="level2">
+<h2 class="anchored" data-anchor-id="grasping-the-paradigm-shift">Grasping the Paradigm Shift</h2>
+<p>To intuitively grasp the monumental power of computing directly through physical relaxation, imagine two physicists tasked with predicting the exact equilibrium shape of an avalanche within a massive sandpile.</p>
+<p>The first researcher takes the orthodox numerical approach. He writes thousands of lines of intricate partial differential equations, attempting to model the friction, mass, and velocity of every single grain of sand. He secures a multimillion-dollar grant, rents thousands of high-performance GPUs across a massive datacenter burning megawatts of electricity, and launches a supercomputing simulation scheduled to run for an entire year.</p>
+<p>The second researcher orders a dump truck full of real sand and instructs the driver to pull the lever.</p>
+<p>The sand cascades to the ground. In less than ten seconds, gravity, friction, and mechanics resolve every single inter-grain collision simultaneously. The final equilibrium cone settles before the dust has even cleared—for the mere cost of a delivery fee, consuming negligible amounts of computational power.</p>
+<p>Do you see the difference?</p>
+<section id="fabricating-the-haystack" class="level3">
+<h3 class="anchored" data-anchor-id="fabricating-the-haystack">Fabricating the Haystack</h3>
+<p>Modern supercomputers are choking on combinatorial explosions because they attempt to simulate nature from the outside in—laboriously grinding through billions of sequential branches one by one.</p>
+<p>To be fair, digital supercomputers have the indisputable advantage of being universally reprogrammable. You cannot easily reshape a truckload of sand to calculate aerodynamics or price financial derivatives. Historically, shaping raw matter to match a specific mathematical problem was deemed physically impractical.</p>
+<p>This is precisely where the Conjugated Carbon Computing (CCC) architecture achieves its conceptual breakthrough.</p>
+<p>By compiling mathematical rules into the geometric wiring of carbon bonds, we attain the programmability of digital logic coupled with the instantaneous relaxation of physical matter. We completely invert the classical paradigm:</p>
+<blockquote class="blockquote">
+<p><strong>We do not deploy an algorithm to search for a needle in a haystack.<br>
+We engineer the haystack so that <em>only the needle</em> is physically allowed to exist without violating the wave mechanics of the carbon backbone.</strong></p>
+</blockquote>
+<hr>
+</section>
+</section>
 <section id="solving-and-optimizing-by-relaxation" class="level2">
 <h2 class="anchored" data-anchor-id="solving-and-optimizing-by-relaxation">Solving and Optimizing by Relaxation</h2>
-<p>When registers are left floating, these interconnected operators act as non-local, passive filters over the joint configuration space.</p>
+<p>When registers are left floating, the interconnected operators act as non-local, passive filters over the joint configuration space.</p>
 <p>Applying a system of conditions transforms the circuit into a <strong>native Operations Research engine</strong>. Because the substrate is physical and continuous, the network can handle complex, non-linear, and discontinuous constraints without the computational penalties that plague digital numerical solvers.</p>
 <p>Execution within this framework is startlingly direct. If a proposed set of constraints is mathematically impossible, the molecular network raises a Quantum Exception, signaling that no feasible solution exists. Conversely, if a valid ground-state manifold exists, the system settles into it naturally. A single physical readout of the registers samples directly from the pool of valid solutions.</p>
 <p>This mechanism extends effortlessly to mathematical optimization. To find the global optimum of an objective function, one can iteratively tighten boundary thresholds through successive approximations. If a constraint is tightened too far, the molecule raises an exception, signaling that the boundary must be relaxed slightly. By narrowing this window, the optimal solution is captured in only a handful of physical tuning steps.</p>
@@ -319,52 +339,57 @@ Relational boolean operators (<span class="math inline">\(&lt;, &gt;, \le, \ge, 
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    pos_C   <span class="op">=</span> (<span class="fl">9.0</span>, <span class="fl">1.0</span>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    pos_gt  <span class="op">=</span> (<span class="fl">1.2</span>, <span class="fl">4.3</span>)</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    pos_lt  <span class="op">=</span> (<span class="fl">9.2</span>, <span class="fl">4.3</span>)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    pos_not <span class="op">=</span> (<span class="fl">5.0</span>, <span class="fl">1.0</span>)</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    bw, bh <span class="op">=</span> <span class="fl">1.4</span>, <span class="fl">1.0</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Draw Register Boxes (dsp.Box)</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    reg_A <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_A[<span class="dv">0</span>], pos_A[<span class="dv">1</span>])).label(<span class="st">"$A$"</span>))</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    reg_B <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_B[<span class="dv">0</span>], pos_B[<span class="dv">1</span>])).label(<span class="st">"$B$"</span>))</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    reg_C <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_C[<span class="dv">0</span>], pos_C[<span class="dv">1</span>])).label(<span class="st">"$C$"</span>))</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Draw Operator Boxes (dsp.Box)</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    op_gt  <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_gt[<span class="dv">0</span>], pos_gt[<span class="dv">1</span>])).label(<span class="st">"$&gt;$"</span>, fontsize<span class="op">=</span><span class="dv">15</span>))</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    op_lt  <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_lt[<span class="dv">0</span>], pos_lt[<span class="dv">1</span>])).label(<span class="st">"$&lt;$"</span>, fontsize<span class="op">=</span><span class="dv">15</span>))</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    op_not <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_not[<span class="dv">0</span>], pos_not[<span class="dv">1</span>])).label(<span class="st">"NOT"</span>, fontsize<span class="op">=</span><span class="dv">12</span>))</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Wiring: Left Edge (A &gt; B)</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    pos_not <span class="op">=</span> (<span class="fl">4.0</span>, <span class="fl">1.0</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    pos_equ <span class="op">=</span> (<span class="fl">6.5</span>, <span class="fl">1.0</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    bw, bh <span class="op">=</span> <span class="fl">1.4</span>, <span class="fl">1.0</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Draw Register Boxes (dsp.Box)</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    reg_A <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_A[<span class="dv">0</span>], pos_A[<span class="dv">1</span>])).label(<span class="st">"$A$"</span>))</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    reg_B <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_B[<span class="dv">0</span>], pos_B[<span class="dv">1</span>])).label(<span class="st">"$B$"</span>))</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    reg_C <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span>bw, h<span class="op">=</span>bh).at((pos_C[<span class="dv">0</span>], pos_C[<span class="dv">1</span>])).label(<span class="st">"$C$"</span>))</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Draw Operator Boxes (dsp.Box)</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    op_gt  <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_gt[<span class="dv">0</span>], pos_gt[<span class="dv">1</span>])).label(<span class="st">"$&gt;$"</span>, fontsize<span class="op">=</span><span class="dv">15</span>))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    op_lt  <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_lt[<span class="dv">0</span>], pos_lt[<span class="dv">1</span>])).label(<span class="st">"$&lt;$"</span>, fontsize<span class="op">=</span><span class="dv">15</span>))</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    op_not <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_not[<span class="dv">0</span>], pos_not[<span class="dv">1</span>])).label(<span class="st">"NOT"</span>, fontsize<span class="op">=</span><span class="dv">12</span>))</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    op_equ <span class="op">=</span> d.add(dsp.Box(w<span class="op">=</span><span class="fl">1.0</span>, h<span class="op">=</span><span class="fl">1.0</span>).at((pos_equ[<span class="dv">0</span>], pos_equ[<span class="dv">1</span>])).label(<span class="st">"="</span>, fontsize<span class="op">=</span><span class="dv">15</span>))</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_A.W).to(op_gt.E))</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_A.W, op_gt.E)</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_B.N).to(op_gt.S))</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_B.N, op_gt.S)</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 5. Wiring: Right Edge (A &lt; C)</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Wiring: Left Edge (A &gt; B)</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_A.W).to(op_gt.E))</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_A.W, op_gt.E)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_B.N).to(op_gt.S))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_B.N, op_gt.S)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_A.E).to(op_lt.W))</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_A.E, op_lt.W)</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_C.N).to(op_lt.S))</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_C.N, op_lt.S)</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 6. Wiring: Bottom Edge (C = NOT B)</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 5. Wiring: Right Edge (A &lt; C)</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_A.E).to(op_lt.W))</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_A.E, op_lt.W)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Wire(<span class="st">'-'</span>).at(reg_C.N).to(op_lt.S))</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_C.N, op_lt.S)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at(reg_B.E).to(op_not.W))</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_B.E, op_not.W)</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at(op_not.E).to(reg_C.W))</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, op_not.E, reg_C.W)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 6. Wiring: Bottom Edge (C = NOT B)</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at(reg_B.E).to(op_not.W))</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, reg_B.E, op_not.W)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at(op_not.E).to(op_equ.W))</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, op_not.E, op_equ.W)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at(op_equ.E).to(reg_C.W))</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    add_bus_label(d, <span class="st">'2'</span>, op_equ.E, reg_C.W)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="1d70266c" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="f308909b" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -471,7 +496,7 @@ Relational boolean operators (<span class="math inline">\(&lt;, &gt;, \le, \ge, 
 <span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Route Output from NOT to Right Input of (=)</span></span>
 <span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at((x_op3 <span class="op">+</span> <span class="fl">0.2</span>, y_ops <span class="op">-</span> <span class="fl">0.35</span>)).to((x_op4 <span class="op">-</span> <span class="fl">0.8</span>, y_ops <span class="op">-</span> <span class="fl">0.35</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="ce9a176b" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="485d233b" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -599,7 +624,7 @@ Relational boolean operators (<span class="math inline">\(&lt;, &gt;, \le, \ge, 
 <span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r",</span><span class="er">\</span><span class="vs">quad </span><span class="dv">\m</span><span class="vs">athbf{B} ="</span>, <span class="bu">str</span>(val_b),</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r",</span><span class="er">\</span><span class="vs">quad </span><span class="dv">\m</span><span class="vs">athbf{C} ="</span>, <span class="bu">str</span>(val_c)</span>
 <span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="ca5c1d4d" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
+<div id="df8d109b" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><span class="math display">\[ \text{Measured State: } \mathbf{A} = 2 ,\quad \mathbf{B} = 0 ,\quad \mathbf{C} = 3 \]</span></p>
@@ -607,6 +632,20 @@ Relational boolean operators (<span class="math inline">\(&lt;, &gt;, \le, \ge, 
 </div>
 </div>
 <p>Measuring the registers yields one of the two valid configurations at random, demonstrating how a complex constraint satisfaction problem is solved entirely through the passive wave mechanics of carbon bonds.</p>
+<hr>
+</section>
+<section id="speculations-wild-thoughts" class="level2">
+<h2 class="anchored" data-anchor-id="speculations-wild-thoughts"><img src="../../images/warning.png" class="img-fluid" width="50"> Speculations &amp; Wild Thoughts</h2>
+<ul>
+<li>The Elephant in the Room (NP-Completeness)</li>
+</ul>
+<p>It is time to confront the undeniable elephant in the room: <strong>can Conjugated Carbon Computing (CCC) solve NP-Complete problems (such as 3-SAT or the Traveling Salesperson Problem) in polynomial time?</strong></p>
+<p>This is an immensely deep and delicate question that will demand a dedicated, rigorous post in the future. We are navigating an intersection of computational complexity and condensed-matter physics where many physical laws are poorly understood—and where undiscovered principles certainly lurk. For now, it remains exceptionally fertile ground for pioneering inquiry.</p>
+<p>To put it concisely: solving NP-Complete constraints in polynomial time appears physically feasible… <strong>up to certain structural limits.</strong> The true scientific frontier lies precisely in identifying and defining those boundaries.</p>
+<p>The current theoretical standing closely parallels the dawn of the Industrial Revolution.</p>
+<p>Newcomen and Watt built operational steam engines decades before Sadi Carnot, Rudolf Clausius, and Ludwig Boltzmann formulated the foundational laws of thermodynamics. The technology functioned empirically in the physical world long before theoreticians understood the concepts of entropy, Carnot efficiency, or absolute temperature.</p>
+<p>In the same vein, absolute theoretical certainty regarding the ultimate limits of molecular relaxation will only be forged after spending significant, hands-on time probing, stressing, and measuring <strong>real, physical molecular circuits in the laboratory.</strong></p>
+<p>Until then, the theoretical path is wide open—and the possibilities are breathtaking.</p>
 <hr>
 <p>👉 <strong>Next chapter :</strong><br>
 <strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>

@@ -63,9 +63,36 @@ This organization mirrors the Arithmetic Logic Units (ALUs) of a conventional mi
 
 ---
 
+## Grasping the Paradigm Shift
+
+To intuitively grasp the monumental power of computing directly through physical relaxation, imagine two physicists tasked with predicting the exact equilibrium shape of an avalanche within a massive sandpile.  
+
+The first researcher takes the orthodox numerical approach. He writes thousands of lines of intricate partial differential equations, attempting to model the friction, mass, and velocity of every single grain of sand. He secures a multimillion-dollar grant, rents thousands of high-performance GPUs across a massive datacenter burning megawatts of electricity, and launches a supercomputing simulation scheduled to run for an entire year.  
+
+The second researcher orders a dump truck full of real sand and instructs the driver to pull the lever.  
+
+The sand cascades to the ground. In less than ten seconds, gravity, friction, and mechanics resolve every single inter-grain collision simultaneously. The final equilibrium cone settles before the dust has even cleared—for the mere cost of a delivery fee, consuming negligible amounts of computational power.  
+
+Do you see the difference?  
+
+### Fabricating the Haystack
+
+Modern supercomputers are choking on combinatorial explosions because they attempt to simulate nature from the outside in—laboriously grinding through billions of sequential branches one by one.  
+
+To be fair, digital supercomputers have the indisputable advantage of being universally reprogrammable. You cannot easily reshape a truckload of sand to calculate aerodynamics or price financial derivatives. Historically, shaping raw matter to match a specific mathematical problem was deemed physically impractical.  
+
+This is precisely where the Conjugated Carbon Computing (CCC) architecture achieves its conceptual breakthrough.  
+
+By compiling mathematical rules into the geometric wiring of carbon bonds, we attain the programmability of digital logic coupled with the instantaneous relaxation of physical matter. We completely invert the classical paradigm:  
+
+> **We do not deploy an algorithm to search for a needle in a haystack.  
+> We engineer the haystack so that *only the needle* is physically allowed to exist without violating the wave mechanics of the carbon backbone.**  
+
+---
+
 ## Solving and Optimizing by Relaxation
 
-When registers are left floating, these interconnected operators act as non-local, passive filters over the joint configuration space.  
+When registers are left floating, the interconnected operators act as non-local, passive filters over the joint configuration space.  
 
 Applying a system of conditions transforms the circuit into a **native Operations Research engine**. Because the substrate is physical and continuous, the network can handle complex, non-linear, and discontinuous constraints without the computational penalties that plague digital numerical solvers.  
 
@@ -107,7 +134,8 @@ with schemdraw.Drawing() as d:
     pos_C   = (9.0, 1.0)
     pos_gt  = (1.2, 4.3)
     pos_lt  = (9.2, 4.3)
-    pos_not = (5.0, 1.0)
+    pos_not = (4.0, 1.0)
+    pos_equ = (6.5, 1.0)
 
     bw, bh = 1.4, 1.0
 
@@ -124,6 +152,7 @@ with schemdraw.Drawing() as d:
     op_gt  = d.add(dsp.Box(w=1.0, h=1.0).at((pos_gt[0], pos_gt[1])).label("$>$", fontsize=15))
     op_lt  = d.add(dsp.Box(w=1.0, h=1.0).at((pos_lt[0], pos_lt[1])).label("$<$", fontsize=15))
     op_not = d.add(dsp.Box(w=1.0, h=1.0).at((pos_not[0], pos_not[1])).label("NOT", fontsize=12))
+    op_equ = d.add(dsp.Box(w=1.0, h=1.0).at((pos_equ[0], pos_equ[1])).label("=", fontsize=15))
 
     # ==========================================
     # 4. Wiring: Left Edge (A > B)
@@ -149,8 +178,11 @@ with schemdraw.Drawing() as d:
     d.add(elm.Line().at(reg_B.E).to(op_not.W))
     add_bus_label(d, '2', reg_B.E, op_not.W)
 
-    d.add(elm.Line().at(op_not.E).to(reg_C.W))
-    add_bus_label(d, '2', op_not.E, reg_C.W)
+    d.add(elm.Line().at(op_not.E).to(op_equ.W))
+    add_bus_label(d, '2', op_not.E, op_equ.W)
+
+    d.add(elm.Line().at(op_equ.E).to(reg_C.W))
+    add_bus_label(d, '2', op_equ.E, reg_C.W)
 
 ```
 
@@ -389,6 +421,26 @@ display_inline(
 ```
 
 Measuring the registers yields one of the two valid configurations at random, demonstrating how a complex constraint satisfaction problem is solved entirely through the passive wave mechanics of carbon bonds.  
+
+---
+
+## ![](/images/warning.png){width=50px} Speculations & Wild Thoughts
+
+* The Elephant in the Room (NP-Completeness)  
+
+It is time to confront the undeniable elephant in the room: **can Conjugated Carbon Computing (CCC) solve NP-Complete problems (such as 3-SAT or the Traveling Salesperson Problem) in polynomial time?**  
+
+This is an immensely deep and delicate question that will demand a dedicated, rigorous post in the future. We are navigating an intersection of computational complexity and condensed-matter physics where many physical laws are poorly understood—and where undiscovered principles certainly lurk. For now, it remains exceptionally fertile ground for pioneering inquiry.  
+
+To put it concisely: solving NP-Complete constraints in polynomial time appears physically feasible... **up to certain structural limits.** The true scientific frontier lies precisely in identifying and defining those boundaries.  
+
+The current theoretical standing closely parallels the dawn of the Industrial Revolution.  
+
+Newcomen and Watt built operational steam engines decades before Sadi Carnot, Rudolf Clausius, and Ludwig Boltzmann formulated the foundational laws of thermodynamics. The technology functioned empirically in the physical world long before theoreticians understood the concepts of entropy, Carnot efficiency, or absolute temperature.  
+
+In the same vein, absolute theoretical certainty regarding the ultimate limits of molecular relaxation will only be forged after spending significant, hands-on time probing, stressing, and measuring **real, physical molecular circuits in the laboratory.**  
+
+Until then, the theoretical path is wide open—and the possibilities are breathtaking.  
 
 ---
 
