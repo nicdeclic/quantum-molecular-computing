@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="NicDeclic">
+<meta name="dcterms.date" content="2026-12-01">
+<meta name="description" content="Why protobits bypass the quantum error-correction bottleneck: from classical triple modular redundancy to passive, self-healing molecular couplers.">
+
+<title>Quantum Error Correction – Quantum Molecular Computing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-97cbdf4c33b0c1d59c3c8504f205f74a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-white.png" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo-white.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Quantum Molecular Computing</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About The Author</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/nicdeclic/quantum-molecular-computing"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Quantum Error Correction</h1>
+                  <div>
+        <div class="description">
+          Why protobits bypass the quantum error-correction bottleneck: from classical triple modular redundancy to passive, self-healing molecular couplers.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Protobits</div>
+                <div class="quarto-category">Error Correction</div>
+                <div class="quarto-category">Couplers</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>NicDeclic </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 1, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.ipynb" download="index.ipynb"><i class="bi bi-journal-code"></i>Jupyter</a></li></ul></div></div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<p><img src="error-correction.jpg" class="img-fluid"></p>
+<div class="text-end">
+<blockquote class="blockquote">
+<p><em>“Harmony is not uniformity… it is cacophony learning to dance.”</em><br>
+— <strong>Professor Alvin</strong></p>
+</blockquote>
+</div>
+<hr>
+<p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
+<div id="28507a5e" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Click to see library imports</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">'google.colab'</span> <span class="kw">in</span> sys.modules:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Download qmc.py from GitHub</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">!</span>wget <span class="op">-</span>q https:<span class="op">//</span>raw.githubusercontent.com<span class="op">/</span>nicdeclic<span class="op">/</span>quantum<span class="op">-</span>molecular<span class="op">-</span>computing<span class="op">/</span>main<span class="op">/</span>qmc.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Download requirements.txt from GitHub</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">!</span>wget <span class="op">-</span>q https:<span class="op">//</span>raw.githubusercontent.com<span class="op">/</span>nicdeclic<span class="op">/</span>quantum<span class="op">-</span>molecular<span class="op">-</span>computing<span class="op">/</span>main<span class="op">/</span>requirements.txt</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Install dependencies</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">!</span>pip install <span class="op">-</span>q <span class="op">-</span>r requirements.txt</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="st">"../../src"</span>) <span class="co"># Select root directory</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qmc <span class="im">import</span> <span class="op">*</span> <span class="co"># QMC library</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reload_ext autoreload</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>autoreload <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<hr>
+<p>In conventional quantum computing, <strong>Quantum Error Correction (QEC)</strong> is widely recognized as the single greatest engineering bottleneck. Because the No-Cloning Theorem forbids copying unknown quantum states, and because continuous phase drifts (<span class="math inline">\(Z\)</span>-errors) accumulate alongside bit-flips (<span class="math inline">\(X\)</span>-errors), protecting a single logical qubit requires thousands of fragile physical qubits wired into complex topological surface codes.</p>
+<p>With Protobits, the landscape changes completely.</p>
+<p>Because phase relationships in our 3-protobit channels are mapped onto discrete, orthogonal Cartesian coordinates, the intractable continuum of quantum phase noise is tamed. We can deploy classical fault-tolerant architectures directly that suppress errors at the hardware level with zero active measurement overhead.</p>
+<hr>
+<section id="the-3-input-majority-voter" class="level2">
+<h2 class="anchored" data-anchor-id="the-3-input-majority-voter">The 3-Input Majority Voter</h2>
+<p>In classical fault-tolerant computing, the most ubiquitous error-correcting primitive is <strong>Triple Modular Redundancy (TMR)</strong> using a majority voter circuit:</p>
+<ul>
+<li>A single data line is cloned into three parallel channels (<span class="math inline">\(A, B, C\)</span>).<br>
+</li>
+<li>The three channels pass through an unshielded, noisy environment.<br>
+</li>
+<li>At the receiver end, a <strong>Majority Voter</strong> evaluates the inputs: if at least two out of the three signals agree, the output outputs that value, effectively filtering out an isolated bit-flip.</li>
+</ul>
+<p>The boolean logic equation for the majority voter is:</p>
+<p><span class="math display">\[\text{Majority}(A, B, C) = (A \land B) \lor (B \land C) \lor (A \land C)\]</span></p>
+<p>Here is the logic circuit :</p>
+<div id="65b4b64f" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> schemdraw.parsing.logic_parser <span class="im">import</span> logicparse</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parse and draw the 3-input majority voting logic circuit</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> logicparse(<span class="st">'(A and B) or (B and C) or (A and C)'</span>, outlabel<span class="op">=</span><span class="st">'Out'</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>d.draw()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="139">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-3-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="mathematical-error-derivation-for-tmr" class="level3">
+<h3 class="anchored" data-anchor-id="mathematical-error-derivation-for-tmr">Mathematical Error Derivation for TMR</h3>
+<p>Let <span class="math inline">\(\epsilon\)</span> denote the independent bit-flip probability on each individual line (<span class="math inline">\(0 &lt; \epsilon &lt; 0.5\)</span>).</p>
+<p>The majority voter will output an incorrect bit if and only if <strong>two or more lines flip simultaneously</strong>:<br>
+1. <strong>Exactly 2 lines fail (and 1 succeeds):</strong><br>
+There are <span class="math inline">\(\binom{3}{2} = 3\)</span> combinations, each with probability <span class="math inline">\(\epsilon^2 (1 - \epsilon)\)</span>.<br>
+2. <strong>All 3 lines fail simultaneously:</strong><br>
+There is <span class="math inline">\(\binom{3}{3} = 1\)</span> combination, with probability <span class="math inline">\(\epsilon^3\)</span>.</p>
+<p>Summing these mutually exclusive failure cases gives the net logical error rate:</p>
+<p><span class="math display">\[\begin{aligned}
+P_{\text{error}}^{\text{TMR}} &amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 \\
+&amp;= 3\epsilon^2 - 3\epsilon^3 + \epsilon^3 \\
+&amp;= \mathbf{3\epsilon^2 - 2\epsilon^3}
+\end{aligned}\]</span></p>
+<p><em>(Note: In the high-fidelity regime where <span class="math inline">\(\epsilon \ll 1\)</span>, the cubic term is negligible, yielding <span class="math inline">\(P_{\text{error}} \approx 3\epsilon^2\)</span>. Also, as long as <span class="math inline">\(\epsilon &lt; 0.5\)</span>, the output is strictly cleaner than a single raw wire).</em></p>
+<hr>
+</section>
+</section>
+<section id="the-3-line-molecular-coupler" class="level2">
+<h2 class="anchored" data-anchor-id="the-3-line-molecular-coupler">The 3-Line Molecular Coupler</h2>
+<p>While TMR works, it is bulky and requires assembling multiple gates.</p>
+<p>In our carbon architecture, we possess a fundamentally different mechanism: <strong>the Molecular Coupler.</strong></p>
+<p>Instead of feeding the three lines into downstream boolean voting gates, we route the three parallel carbon bonds physically adjacent to one another and link them via <strong>resonance couplers</strong>:</p>
+<ul>
+<li>Recall that a Coupler imposes an energetic penalty against asymmetric bond states.<br>
+</li>
+<li>It acts as an <strong>algebraic filter projector</strong>: configurations where the lines disagree (such as <code>001</code>, <code>010</code>, <code>110</code>, etc.) violate the mutual coupling and are <strong>physically extinguished as forbidden states</strong> (Quantum Exceptions).<br>
+</li>
+<li>The only states that can pass cleanly through the coupled section are the fully synchronized ground states: <code>000</code> or <code>111</code>.</li>
+</ul>
+<section id="modeling-the-coupler-under-noise" class="level3">
+<h3 class="anchored" data-anchor-id="modeling-the-coupler-under-noise">Modeling the Coupler under Noise</h3>
+<p>We can model an independent bit-flip channel on a single line using our standard stochastic error matrix:</p>
+<p><span class="math display">\[\text{Flip}(\epsilon) = \begin{bmatrix} 1 - \epsilon &amp; \epsilon \\ \epsilon &amp; 1 - \epsilon \end{bmatrix}\]</span></p>
+<div id="6211453d" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> schemdraw</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> schemdraw.elements <span class="im">as</span> elm</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> schemdraw.Drawing() <span class="im">as</span> d:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    d.config(fontsize<span class="op">=</span><span class="dv">11</span>, unit<span class="op">=</span><span class="fl">2.5</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Vertical coordinates for the 3 parallel channels</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    y_channels <span class="op">=</span> [<span class="fl">4.0</span>, <span class="fl">2.0</span>, <span class="fl">0.0</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    labels_in <span class="op">=</span> [<span class="st">"$A$"</span>, <span class="st">"$B$"</span>, <span class="st">"$C$"</span>]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    labels_out <span class="op">=</span> [<span class="st">"$A'$"</span>, <span class="st">"$B'$"</span>, <span class="st">"$C'$"</span>]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    x_start <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    x_flip_center <span class="op">=</span> <span class="fl">3.0</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Large dimensions for Flip(epsilon) boxes</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    box_w <span class="op">=</span> <span class="fl">2.6</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    box_h <span class="op">=</span> <span class="fl">1.2</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    x_flip_left <span class="op">=</span> x_flip_center <span class="op">-</span> box_w <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    x_flip_right <span class="op">=</span> x_flip_center <span class="op">+</span> box_w <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Flip(epsilon) Boxes on Each Channel</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, y <span class="kw">in</span> <span class="bu">enumerate</span>(y_channels):</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Input wire</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_start, y)).to((x_flip_left, y)).label(labels_in[i], loc<span class="op">=</span><span class="st">"left"</span>))</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw the 4 edges of the box explicitly to bypass schemdraw's fixed Rect size</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        y_top <span class="op">=</span> y <span class="op">+</span> box_h <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        y_bot <span class="op">=</span> y <span class="op">-</span> box_h <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_flip_left, y_bot)).to((x_flip_right, y_bot)))</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_flip_right, y_bot)).to((x_flip_right, y_top)))</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_flip_right, y_top)).to((x_flip_left, y_top)))</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_flip_left, y_top)).to((x_flip_left, y_bot)))</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Center the text directly inside</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Label().label(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">ext{Flip}</span><span class="kw">(</span><span class="er">\</span><span class="vs">epsilon</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>).at((x_flip_center, y)))</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Collective Coupler Box Enclosing All Lines</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    x_coupler_left <span class="op">=</span> <span class="fl">6.2</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    coupler_w <span class="op">=</span> <span class="fl">3.6</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    x_coupler_right <span class="op">=</span> x_coupler_left <span class="op">+</span> coupler_w</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    coupler_top <span class="op">=</span> y_channels[<span class="dv">0</span>] <span class="op">+</span> <span class="fl">1.2</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    coupler_bot <span class="op">=</span> y_channels[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="fl">1.2</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    x_coupler_center <span class="op">=</span> (x_coupler_left <span class="op">+</span> x_coupler_right) <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    y_coupler_center <span class="op">=</span> (coupler_top <span class="op">+</span> coupler_bot) <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Wires routing from Flip(epsilon) outputs to Coupler box</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> y <span class="kw">in</span> y_channels:</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_flip_right, y)).to((x_coupler_left, y)))</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Draw the large Coupler boundary box explicitly</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at((x_coupler_left, coupler_bot)).to((x_coupler_right, coupler_bot)))</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at((x_coupler_right, coupler_bot)).to((x_coupler_right, coupler_top)))</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at((x_coupler_right, coupler_top)).to((x_coupler_left, coupler_top)))</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Line().at((x_coupler_left, coupler_top)).to((x_coupler_left, coupler_bot)))</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Texts inside the Coupler box</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Label().label(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">ext{Couplers}</span><span class="dv">$</span><span class="vs">"</span>).at((x_coupler_center, y_coupler_center <span class="op">+</span> <span class="fl">0.4</span>)))</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    d.add(elm.Label().label(<span class="vs">r"</span><span class="kw">(</span><span class="vs">Parity Filter</span><span class="kw">)</span><span class="vs">"</span>).at((x_coupler_center, y_coupler_center <span class="op">-</span> <span class="fl">0.4</span>)))</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Output Wires (Synchronized consensus)</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ==========================================</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    x_out <span class="op">=</span> x_coupler_right</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, y <span class="kw">in</span> <span class="bu">enumerate</span>(y_channels):</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>        d.add(elm.Line().at((x_out, y)).to((x_out <span class="op">+</span> <span class="fl">1.5</span>, y)).label(labels_out[i], loc<span class="op">=</span><span class="st">"right"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Sending a logical state through three independent noisy lines yields eight candidate channel probabilities:<br>
+* The probability that all 3 lines remain correct: <span class="math inline">\((1 - \epsilon)^3\)</span>.<br>
+* The probability that all 3 lines fail simultaneously (corrupted consensus): <span class="math inline">\(\epsilon^3\)</span>.<br>
+* The probability that the lines disagree (1 or 2 lines flip): <span class="math inline">\(1 - (1 - \epsilon)^3 - \epsilon^3\)</span>.</p>
+<p>Because the 3-line coupler physically annihilates the asymmetric configurations, the system automatically renormalizes over the remaining accessible states.</p>
+<p>Conditioned on surviving the coupler, the net probability that the output represents an undetected error is:</p>
+<p><span class="math display">\[P_{\text{error}}^{\text{Coupler}} = \mathbf{\frac{\epsilon^3}{(1 - \epsilon)^3 + \epsilon^3}}\]</span></p>
+<hr>
+</section>
+</section>
+<section id="performance-comparison-voting-vs.-couplers" class="level2">
+<h2 class="anchored" data-anchor-id="performance-comparison-voting-vs.-couplers">Performance Comparison: Voting vs.&nbsp;Couplers</h2>
+<p>Below is a simulation comparing the output error rate of a standard 3-input majority voter versus our 3-line molecular coupler :</p>
+<div id="a637174a" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Range of physical bit-flip errors (from 0% to 20%)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> np.linspace(<span class="fl">0.001</span>, <span class="fl">0.20</span>, <span class="dv">500</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Classical 3-input Majority Voter</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>p_voter <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> eps<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps<span class="op">**</span><span class="dv">3</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 3-Line Molecular Coupler</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>p_coupler <span class="op">=</span> eps<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> ((<span class="dv">1</span> <span class="op">-</span> eps)<span class="op">**</span><span class="dv">3</span> <span class="op">+</span> eps<span class="op">**</span><span class="dv">3</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>plt.plot(eps, eps, <span class="st">'k--'</span>, label<span class="op">=</span><span class="vs">r'Unprotected Line </span><span class="kw">(</span><span class="dv">$</span><span class="vs">P = </span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">$</span><span class="kw">)</span><span class="vs">'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt.plot(eps, p_voter, <span class="st">'r-'</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="vs">r'3-Input Majority Voter </span><span class="kw">(</span><span class="dv">$</span><span class="vs">3</span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">^</span><span class="vs">2 - 2</span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">^</span><span class="vs">3</span><span class="dv">$</span><span class="kw">)</span><span class="vs">'</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>plt.plot(eps, p_coupler, <span class="st">'b-'</span>, lw<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="vs">r'3-Line Molecular Coupler </span><span class="kw">(</span><span class="dv">$</span><span class="ch">\f</span><span class="vs">rac{</span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">^</span><span class="vs">3}{</span><span class="kw">(</span><span class="vs">1-</span><span class="er">\</span><span class="vs">epsilon</span><span class="kw">)</span><span class="dv">^</span><span class="vs">3 </span><span class="op">+</span><span class="vs"> </span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">^</span><span class="vs">3}</span><span class="dv">$</span><span class="kw">)</span><span class="vs">'</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>plt.yscale(<span class="st">'log'</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="vs">r'Physical Line Error Rate </span><span class="kw">(</span><span class="dv">$</span><span class="er">\</span><span class="vs">epsilon</span><span class="dv">$</span><span class="kw">)</span><span class="vs">'</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Logical Output Error Rate'</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Error Suppression: Classical Majority Voter vs. Molecular Coupler'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">'both'</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="660" height="419"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The difference in error suppression between the two approaches is staggering.</p>
+<p>Notice that while the classical voter suppresses errors to second order (<span class="math inline">\(\mathcal{O}(\epsilon^2)\)</span>), the molecular coupler suppresses errors <strong>to third order (<span class="math inline">\(\mathcal{O}(\epsilon^3)\)</span>)</strong>!</p>
+<p>For an input noise rate of <span class="math inline">\(\epsilon = 1\%\)</span> (<span class="math inline">\(0.01\)</span>):<br>
+* An unprotected line fails at: <strong><span class="math inline">\(10^{-2}\)</span></strong><br>
+* The majority voter reduces the error to: <strong><span class="math inline">\(2.9 \times 10^{-4}\)</span></strong><br>
+* The 3-line coupler crushes the error down to: <strong><span class="math inline">\(1.0 \times 10^{-6}\)</span></strong> (a factor of nearly 300 times cleaner than classical TMR!).</p>
+<hr>
+</section>
+<section id="generalization-the-n-line-coupler" class="level2">
+<h2 class="anchored" data-anchor-id="generalization-the-n-line-coupler">Generalization: The <span class="math inline">\(N\)</span>-Line Coupler</h2>
+<p>This algebraic mechanism scales directly to any arbitrary bundle of <span class="math inline">\(N\)</span> parallel coupled lines:</p>
+<p><span class="math display">\[P_{\text{error}}^{(N)} = \mathbf{\frac{\epsilon^N}{(1 - \epsilon)^N + \epsilon^N}}\]</span></p>
+<p>By simply running <span class="math inline">\(N\)</span> parallel conjugated lines through a mutual coupling window, the error probability drops exponentially as <span class="math inline">\(\mathcal{O}(\epsilon^N)\)</span>.</p>
+<hr>
+</section>
+<section id="architectural-advantages-of-molecular-couplers" class="level2">
+<h2 class="anchored" data-anchor-id="architectural-advantages-of-molecular-couplers">Architectural Advantages of Molecular Couplers</h2>
+<p>Comparing the two paradigms highlights why couplers are a revolutionary hardware feature:</p>
+<ol type="1">
+<li><strong>Any Number of Channels (<span class="math inline">\(N \ge 2\)</span>):</strong> A classical majority voter requires an <strong>odd number of lines</strong> (at least 3) to break ties without stalling. A molecular coupler works effortlessly with <strong>just two lines (<span class="math inline">\(N = 2\)</span>)</strong>, immediately suppressing errors as <span class="math inline">\(\frac{\epsilon^2}{(1-\epsilon)^2 + \epsilon^2}\)</span>.<br>
+</li>
+<li><strong>Superior Mathematical Efficiency:</strong> Couplers eliminate mixed states entirely through ground-state resonance, outperforming digital voting by an order of magnitude.<br>
+</li>
+<li><strong>Zero Active Area Overhead:</strong> A classical voter demands a forest of AND and OR gates. A coupler requires <strong>zero extra logic gates</strong>—it is simply a spatial proximity effect between existing lines.</li>
+</ol>
+<hr>
+</section>
+<section id="application-drastically-expanding-the-coherence-radius" class="level2">
+<h2 class="anchored" data-anchor-id="application-drastically-expanding-the-coherence-radius">Application: Drastically Expanding the Coherence Radius</h2>
+<p>This passive error-correction mechanism provides the missing key to building macroscopic quantum processors:</p>
+<p>In our earlier discussion on environmental decoherence, we noted that thermal phonons and spin noise impose a physical boundary on unshielded quantum propagation (the coherence length <span class="math inline">\(\xi_{\text{coh}} \approx 100\ \text{nm}\)</span>).</p>
+<p>By periodically inserting <strong>molecular couplers every 50 nanometers</strong> along multi-rail interconnects:<br>
+* Any accumulated phase drift or thermal bit-flip on an isolated branch is quenched before it can contaminate the state vector.<br>
+* The computational signals are continuously and passively projected back into the noiseless consensus subspace.</p>
+<p>Much like repeater amplifiers along a transoceanic fiber-optic cable, <strong>periodic couplers can transform an otherwise fragile nanometer-scale quantum state into a macroscopic, centimeter-wide fault-tolerant processing fabric at ambient temperature.</strong></p>
+<hr>
+<p>👉 <strong>Next chapter :</strong><br>
+<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nicdeclic\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "nicdeclic/quantum-molecular-computing";
+    script.dataset.repoId = "R_kgDOUVPuaw";
+    script.dataset.category = "General";
+    script.dataset.categoryId = "DIC_kwDOUVPua84DFUxc";
+    script.dataset.mapping = "title";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

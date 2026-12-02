@@ -10,7 +10,7 @@
 <atom:link href="https://nicdeclic.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>Open Research Notes &amp; Dynamic Notebooks</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Wed, 25 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>Quantum Set Theory</title>
   <dc:creator>NicDeclic </dc:creator>
@@ -29,7 +29,7 @@
 </blockquote>
 </div>
 <hr>
-<div id="f15cd0ca" class="cell" data-execution_count="1">
+<div id="91fe5605" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
@@ -147,8 +147,901 @@ font-style: inherit;">2</span></span></code></pre></div></div>
  ]]></description>
   <category>Set Theory</category>
   <guid>https://nicdeclic.com/posts/quantum-set-theory/</guid>
-  <pubDate>Wed, 25 Nov 2026 05:00:00 GMT</pubDate>
+  <pubDate>Sun, 20 Dec 2026 05:00:00 GMT</pubDate>
   <media:content url="https://nicdeclic.com/posts/quantum-set-theory/quantum-venn-diagram.png" medium="image" type="image/png" height="151" width="144"/>
+</item>
+<item>
+  <title>Quantum Error Correction</title>
+  <dc:creator>NicDeclic </dc:creator>
+  <link>https://nicdeclic.com/posts/quantum-error-correction/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><img src="https://nicdeclic.com/posts/quantum-error-correction/error-correction.jpg" class="img-fluid"></p>
+<div class="text-end">
+<blockquote class="blockquote">
+<p><em>“Harmony is not uniformity… it is cacophony learning to dance.”</em><br>
+— <strong>Professor Alvin</strong></p>
+</blockquote>
+</div>
+<hr>
+<p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
+<div id="28507a5e" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Click to see library imports</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> sys</span>
+<span id="cb1-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'google.colab'</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> sys.modules:</span>
+<span id="cb1-3">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. Download qmc.py from GitHub</span></span>
+<span id="cb1-4">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>wget <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q https:<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span>raw.githubusercontent.com<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>nicdeclic<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>quantum<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>molecular<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>computing<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>main<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>qmc.py</span>
+<span id="cb1-5">    </span>
+<span id="cb1-6">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Download requirements.txt from GitHub</span></span>
+<span id="cb1-7">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>wget <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q https:<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span>raw.githubusercontent.com<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>nicdeclic<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>quantum<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>molecular<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>computing<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>main<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>requirements.txt</span>
+<span id="cb1-8"></span>
+<span id="cb1-9">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 3. Install dependencies</span></span>
+<span id="cb1-10">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>pip install <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>r requirements.txt</span>
+<span id="cb1-11"></span>
+<span id="cb1-12">sys.path.insert(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"../../src"</span>) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Select root directory</span></span>
+<span id="cb1-13"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> qmc <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># QMC library</span></span>
+<span id="cb1-14"></span>
+<span id="cb1-15"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span>reload_ext autoreload</span>
+<span id="cb1-16"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span>autoreload <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span></code></pre></div></div>
+</details>
+</div>
+<hr>
+<p>In conventional quantum computing, <strong>Quantum Error Correction (QEC)</strong> is widely recognized as the single greatest engineering bottleneck. Because the No-Cloning Theorem forbids copying unknown quantum states, and because continuous phase drifts (<img src="https://latex.codecogs.com/png.latex?Z">-errors) accumulate alongside bit-flips (<img src="https://latex.codecogs.com/png.latex?X">-errors), protecting a single logical qubit requires thousands of fragile physical qubits wired into complex topological surface codes.</p>
+<p>With Protobits, the landscape changes completely.</p>
+<p>Because phase relationships in our 3-protobit channels are mapped onto discrete, orthogonal Cartesian coordinates, the intractable continuum of quantum phase noise is tamed. We can deploy classical fault-tolerant architectures directly that suppress errors at the hardware level with zero active measurement overhead.</p>
+<hr>
+<section id="the-3-input-majority-voter" class="level2">
+<h2 class="anchored" data-anchor-id="the-3-input-majority-voter">The 3-Input Majority Voter</h2>
+<p>In classical fault-tolerant computing, the most ubiquitous error-correcting primitive is <strong>Triple Modular Redundancy (TMR)</strong> using a majority voter circuit:</p>
+<ul>
+<li>A single data line is cloned into three parallel channels (<img src="https://latex.codecogs.com/png.latex?A,%20B,%20C">).<br>
+</li>
+<li>The three channels pass through an unshielded, noisy environment.<br>
+</li>
+<li>At the receiver end, a <strong>Majority Voter</strong> evaluates the inputs: if at least two out of the three signals agree, the output outputs that value, effectively filtering out an isolated bit-flip.</li>
+</ul>
+<p>The boolean logic equation for the majority voter is:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7BMajority%7D(A,%20B,%20C)%20=%20(A%20%5Cland%20B)%20%5Clor%20(B%20%5Cland%20C)%20%5Clor%20(A%20%5Cland%20C)"></p>
+<p>Here is the logic circuit :</p>
+<div id="65b4b64f" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> schemdraw.parsing.logic_parser <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> logicparse</span>
+<span id="cb2-2"></span>
+<span id="cb2-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Parse and draw the 3-input majority voting logic circuit</span></span>
+<span id="cb2-4">d <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> logicparse(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'(A and B) or (B and C) or (A and C)'</span>, outlabel<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'Out'</span>)</span>
+<span id="cb2-5">d.draw()</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="139">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nicdeclic.com/posts/quantum-error-correction/index_files/figure-html/cell-3-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="mathematical-error-derivation-for-tmr" class="level3">
+<h3 class="anchored" data-anchor-id="mathematical-error-derivation-for-tmr">Mathematical Error Derivation for TMR</h3>
+<p>Let <img src="https://latex.codecogs.com/png.latex?%5Cepsilon"> denote the independent bit-flip probability on each individual line (<img src="https://latex.codecogs.com/png.latex?0%20%3C%20%5Cepsilon%20%3C%200.5">).</p>
+<p>The majority voter will output an incorrect bit if and only if <strong>two or more lines flip simultaneously</strong>:<br>
+1. <strong>Exactly 2 lines fail (and 1 succeeds):</strong><br>
+There are <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7B3%7D%7B2%7D%20=%203"> combinations, each with probability <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%5E2%20(1%20-%20%5Cepsilon)">.<br>
+2. <strong>All 3 lines fail simultaneously:</strong><br>
+There is <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7B3%7D%7B3%7D%20=%201"> combination, with probability <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%5E3">.</p>
+<p>Summing these mutually exclusive failure cases gives the net logical error rate:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0AP_%7B%5Ctext%7Berror%7D%7D%5E%7B%5Ctext%7BTMR%7D%7D%20&amp;=%203%20%5Cepsilon%5E2%20(1%20-%20%5Cepsilon)%20+%20%5Cepsilon%5E3%20%5C%5C%0A&amp;=%203%5Cepsilon%5E2%20-%203%5Cepsilon%5E3%20+%20%5Cepsilon%5E3%20%5C%5C%0A&amp;=%20%5Cmathbf%7B3%5Cepsilon%5E2%20-%202%5Cepsilon%5E3%7D%0A%5Cend%7Baligned%7D"></p>
+<p><em>(Note: In the high-fidelity regime where <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%20%5Cll%201">, the cubic term is negligible, yielding <img src="https://latex.codecogs.com/png.latex?P_%7B%5Ctext%7Berror%7D%7D%20%5Capprox%203%5Cepsilon%5E2">. Also, as long as <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%20%3C%200.5">, the output is strictly cleaner than a single raw wire).</em></p>
+<hr>
+</section>
+</section>
+<section id="the-3-line-molecular-coupler" class="level2">
+<h2 class="anchored" data-anchor-id="the-3-line-molecular-coupler">The 3-Line Molecular Coupler</h2>
+<p>While TMR works, it is bulky and requires assembling multiple gates.</p>
+<p>In our carbon architecture, we possess a fundamentally different mechanism: <strong>the Molecular Coupler.</strong></p>
+<p>Instead of feeding the three lines into downstream boolean voting gates, we route the three parallel carbon bonds physically adjacent to one another and link them via <strong>resonance couplers</strong>:</p>
+<ul>
+<li>Recall that a Coupler imposes an energetic penalty against asymmetric bond states.<br>
+</li>
+<li>It acts as an <strong>algebraic filter projector</strong>: configurations where the lines disagree (such as <code>001</code>, <code>010</code>, <code>110</code>, etc.) violate the mutual coupling and are <strong>physically extinguished as forbidden states</strong> (Quantum Exceptions).<br>
+</li>
+<li>The only states that can pass cleanly through the coupled section are the fully synchronized ground states: <code>000</code> or <code>111</code>.</li>
+</ul>
+<section id="modeling-the-coupler-under-noise" class="level3">
+<h3 class="anchored" data-anchor-id="modeling-the-coupler-under-noise">Modeling the Coupler under Noise</h3>
+<p>We can model an independent bit-flip channel on a single line using our standard stochastic error matrix:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7BFlip%7D(%5Cepsilon)%20=%20%5Cbegin%7Bbmatrix%7D%201%20-%20%5Cepsilon%20&amp;%20%5Cepsilon%20%5C%5C%20%5Cepsilon%20&amp;%201%20-%20%5Cepsilon%20%5Cend%7Bbmatrix%7D"></p>
+<div id="6211453d" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> schemdraw</span>
+<span id="cb3-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> schemdraw.elements <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> elm</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">with</span> schemdraw.Drawing() <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> d:</span>
+<span id="cb3-5">    d.config(fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>, unit<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>)</span>
+<span id="cb3-6"></span>
+<span id="cb3-7">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Vertical coordinates for the 3 parallel channels</span></span>
+<span id="cb3-8">    y_channels <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>]</span>
+<span id="cb3-9">    labels_in <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$A$"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$B$"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$C$"</span>]</span>
+<span id="cb3-10">    labels_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$A'$"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$B'$"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"$C'$"</span>]</span>
+<span id="cb3-11"></span>
+<span id="cb3-12">    x_start <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span></span>
+<span id="cb3-13">    x_flip_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.0</span></span>
+<span id="cb3-14">    </span>
+<span id="cb3-15">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Large dimensions for Flip(epsilon) boxes</span></span>
+<span id="cb3-16">    box_w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.6</span></span>
+<span id="cb3-17">    box_h <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span></span>
+<span id="cb3-18">    x_flip_left <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> x_flip_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> box_w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-19">    x_flip_right <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> x_flip_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> box_w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-20"></span>
+<span id="cb3-21">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-22">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. Flip(epsilon) Boxes on Each Channel</span></span>
+<span id="cb3-23">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-24">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i, y <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">enumerate</span>(y_channels):</span>
+<span id="cb3-25">        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Input wire</span></span>
+<span id="cb3-26">        d.add(elm.Line().at((x_start, y)).to((x_flip_left, y)).label(labels_in[i], loc<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"left"</span>))</span>
+<span id="cb3-27">        </span>
+<span id="cb3-28">        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Draw the 4 edges of the box explicitly to bypass schemdraw's fixed Rect size</span></span>
+<span id="cb3-29">        y_top <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> y <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> box_h <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-30">        y_bot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> y <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> box_h <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-31">        d.add(elm.Line().at((x_flip_left, y_bot)).to((x_flip_right, y_bot)))</span>
+<span id="cb3-32">        d.add(elm.Line().at((x_flip_right, y_bot)).to((x_flip_right, y_top)))</span>
+<span id="cb3-33">        d.add(elm.Line().at((x_flip_right, y_top)).to((x_flip_left, y_top)))</span>
+<span id="cb3-34">        d.add(elm.Line().at((x_flip_left, y_top)).to((x_flip_left, y_bot)))</span>
+<span id="cb3-35">        </span>
+<span id="cb3-36">        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Center the text directly inside</span></span>
+<span id="cb3-37">        d.add(elm.Label().label(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\t</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">ext{Flip}</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>).at((x_flip_center, y)))</span>
+<span id="cb3-38"></span>
+<span id="cb3-39">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-40">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Collective Coupler Box Enclosing All Lines</span></span>
+<span id="cb3-41">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-42">    x_coupler_left <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6.2</span></span>
+<span id="cb3-43">    coupler_w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.6</span></span>
+<span id="cb3-44">    x_coupler_right <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> x_coupler_left <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> coupler_w</span>
+<span id="cb3-45">    coupler_top <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> y_channels[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span></span>
+<span id="cb3-46">    coupler_bot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> y_channels[<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span></span>
+<span id="cb3-47">    x_coupler_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (x_coupler_left <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> x_coupler_right) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-48">    y_coupler_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (coupler_top <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> coupler_bot) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span></span>
+<span id="cb3-49"></span>
+<span id="cb3-50">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Wires routing from Flip(epsilon) outputs to Coupler box</span></span>
+<span id="cb3-51">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> y <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> y_channels:</span>
+<span id="cb3-52">        d.add(elm.Line().at((x_flip_right, y)).to((x_coupler_left, y)))</span>
+<span id="cb3-53"></span>
+<span id="cb3-54">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Draw the large Coupler boundary box explicitly</span></span>
+<span id="cb3-55">    d.add(elm.Line().at((x_coupler_left, coupler_bot)).to((x_coupler_right, coupler_bot)))</span>
+<span id="cb3-56">    d.add(elm.Line().at((x_coupler_right, coupler_bot)).to((x_coupler_right, coupler_top)))</span>
+<span id="cb3-57">    d.add(elm.Line().at((x_coupler_right, coupler_top)).to((x_coupler_left, coupler_top)))</span>
+<span id="cb3-58">    d.add(elm.Line().at((x_coupler_left, coupler_top)).to((x_coupler_left, coupler_bot)))</span>
+<span id="cb3-59"></span>
+<span id="cb3-60">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Texts inside the Coupler box</span></span>
+<span id="cb3-61">    d.add(elm.Label().label(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\t</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">ext{Couplers}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>).at((x_coupler_center, y_coupler_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.4</span>)))</span>
+<span id="cb3-62">    d.add(elm.Label().label(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Parity Filter</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>).at((x_coupler_center, y_coupler_center <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.4</span>)))</span>
+<span id="cb3-63"></span>
+<span id="cb3-64">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-65">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 3. Output Wires (Synchronized consensus)</span></span>
+<span id="cb3-66">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ==========================================</span></span>
+<span id="cb3-67">    x_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> x_coupler_right</span>
+<span id="cb3-68">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i, y <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">enumerate</span>(y_channels):</span>
+<span id="cb3-69">        d.add(elm.Line().at((x_out, y)).to((x_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, y)).label(labels_out[i], loc<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"right"</span>))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nicdeclic.com/posts/quantum-error-correction/index_files/figure-html/cell-4-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Sending a logical state through three independent noisy lines yields eight candidate channel probabilities:<br>
+* The probability that all 3 lines remain correct: <img src="https://latex.codecogs.com/png.latex?(1%20-%20%5Cepsilon)%5E3">.<br>
+* The probability that all 3 lines fail simultaneously (corrupted consensus): <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%5E3">.<br>
+* The probability that the lines disagree (1 or 2 lines flip): <img src="https://latex.codecogs.com/png.latex?1%20-%20(1%20-%20%5Cepsilon)%5E3%20-%20%5Cepsilon%5E3">.</p>
+<p>Because the 3-line coupler physically annihilates the asymmetric configurations, the system automatically renormalizes over the remaining accessible states.</p>
+<p>Conditioned on surviving the coupler, the net probability that the output represents an undetected error is:</p>
+<p><img src="https://latex.codecogs.com/png.latex?P_%7B%5Ctext%7Berror%7D%7D%5E%7B%5Ctext%7BCoupler%7D%7D%20=%20%5Cmathbf%7B%5Cfrac%7B%5Cepsilon%5E3%7D%7B(1%20-%20%5Cepsilon)%5E3%20+%20%5Cepsilon%5E3%7D%7D"></p>
+<hr>
+</section>
+</section>
+<section id="performance-comparison-voting-vs.-couplers" class="level2">
+<h2 class="anchored" data-anchor-id="performance-comparison-voting-vs.-couplers">Performance Comparison: Voting vs.&nbsp;Couplers</h2>
+<p>Below is a simulation comparing the output error rate of a standard 3-input majority voter versus our 3-line molecular coupler :</p>
+<div id="a637174a" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> np</span>
+<span id="cb4-2"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> plt</span>
+<span id="cb4-3"></span>
+<span id="cb4-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Range of physical bit-flip errors (from 0% to 20%)</span></span>
+<span id="cb4-5">eps <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.linspace(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.001</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.20</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">500</span>)</span>
+<span id="cb4-6"></span>
+<span id="cb4-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. Classical 3-input Majority Voter</span></span>
+<span id="cb4-8">p_voter <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> eps<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> eps<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span></span>
+<span id="cb4-9"></span>
+<span id="cb4-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. 3-Line Molecular Coupler</span></span>
+<span id="cb4-11">p_coupler <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> eps<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> ((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> eps)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> eps<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb4-12"></span>
+<span id="cb4-13">plt.figure(figsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.5</span>))</span>
+<span id="cb4-14">plt.plot(eps, eps, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'k--'</span>, label<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r'Unprotected Line </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">P = </span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'</span>, alpha<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span>)</span>
+<span id="cb4-15">plt.plot(eps, p_voter, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'r-'</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, label<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r'3-Input Majority Voter </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">3</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">2 - 2</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">3</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'</span>)</span>
+<span id="cb4-16">plt.plot(eps, p_coupler, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'b-'</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>, label<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r'3-Line Molecular Coupler </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\f</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rac{</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">3}{</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">1-</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">3 </span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> </span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">3}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'</span>)</span>
+<span id="cb4-17"></span>
+<span id="cb4-18">plt.yscale(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'log'</span>)</span>
+<span id="cb4-19">plt.xlabel(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r'Physical Line Error Rate </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">epsilon</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb4-20">plt.ylabel(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'Logical Output Error Rate'</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb4-21">plt.title(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'Error Suppression: Classical Majority Voter vs. Molecular Coupler'</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>)</span>
+<span id="cb4-22">plt.grid(<span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">True</span>, which<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'both'</span>, linestyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">':'</span>, alpha<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span>)</span>
+<span id="cb4-23">plt.legend(fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)</span>
+<span id="cb4-24">plt.tight_layout()</span>
+<span id="cb4-25">plt.show()</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nicdeclic.com/posts/quantum-error-correction/index_files/figure-html/cell-5-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="660" height="419"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The difference in error suppression between the two approaches is staggering.</p>
+<p>Notice that while the classical voter suppresses errors to second order (<img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D(%5Cepsilon%5E2)">), the molecular coupler suppresses errors <strong>to third order (<img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D(%5Cepsilon%5E3)">)</strong>!</p>
+<p>For an input noise rate of <img src="https://latex.codecogs.com/png.latex?%5Cepsilon%20=%201%5C%25"> (<img src="https://latex.codecogs.com/png.latex?0.01">):<br>
+* An unprotected line fails at: <strong><img src="https://latex.codecogs.com/png.latex?10%5E%7B-2%7D"></strong><br>
+* The majority voter reduces the error to: <strong><img src="https://latex.codecogs.com/png.latex?2.9%20%5Ctimes%2010%5E%7B-4%7D"></strong><br>
+* The 3-line coupler crushes the error down to: <strong><img src="https://latex.codecogs.com/png.latex?1.0%20%5Ctimes%2010%5E%7B-6%7D"></strong> (a factor of nearly 300 times cleaner than classical TMR!).</p>
+<hr>
+</section>
+<section id="generalization-the-n-line-coupler" class="level2">
+<h2 class="anchored" data-anchor-id="generalization-the-n-line-coupler">Generalization: The <img src="https://latex.codecogs.com/png.latex?N">-Line Coupler</h2>
+<p>This algebraic mechanism scales directly to any arbitrary bundle of <img src="https://latex.codecogs.com/png.latex?N"> parallel coupled lines:</p>
+<p><img src="https://latex.codecogs.com/png.latex?P_%7B%5Ctext%7Berror%7D%7D%5E%7B(N)%7D%20=%20%5Cmathbf%7B%5Cfrac%7B%5Cepsilon%5EN%7D%7B(1%20-%20%5Cepsilon)%5EN%20+%20%5Cepsilon%5EN%7D%7D"></p>
+<p>By simply running <img src="https://latex.codecogs.com/png.latex?N"> parallel conjugated lines through a mutual coupling window, the error probability drops exponentially as <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D(%5Cepsilon%5EN)">.</p>
+<hr>
+</section>
+<section id="architectural-advantages-of-molecular-couplers" class="level2">
+<h2 class="anchored" data-anchor-id="architectural-advantages-of-molecular-couplers">Architectural Advantages of Molecular Couplers</h2>
+<p>Comparing the two paradigms highlights why couplers are a revolutionary hardware feature:</p>
+<ol type="1">
+<li><strong>Any Number of Channels (<img src="https://latex.codecogs.com/png.latex?N%20%5Cge%202">):</strong> A classical majority voter requires an <strong>odd number of lines</strong> (at least 3) to break ties without stalling. A molecular coupler works effortlessly with <strong>just two lines (<img src="https://latex.codecogs.com/png.latex?N%20=%202">)</strong>, immediately suppressing errors as <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cepsilon%5E2%7D%7B(1-%5Cepsilon)%5E2%20+%20%5Cepsilon%5E2%7D">.<br>
+</li>
+<li><strong>Superior Mathematical Efficiency:</strong> Couplers eliminate mixed states entirely through ground-state resonance, outperforming digital voting by an order of magnitude.<br>
+</li>
+<li><strong>Zero Active Area Overhead:</strong> A classical voter demands a forest of AND and OR gates. A coupler requires <strong>zero extra logic gates</strong>—it is simply a spatial proximity effect between existing lines.</li>
+</ol>
+<hr>
+</section>
+<section id="application-drastically-expanding-the-coherence-radius" class="level2">
+<h2 class="anchored" data-anchor-id="application-drastically-expanding-the-coherence-radius">Application: Drastically Expanding the Coherence Radius</h2>
+<p>This passive error-correction mechanism provides the missing key to building macroscopic quantum processors:</p>
+<p>In our earlier discussion on environmental decoherence, we noted that thermal phonons and spin noise impose a physical boundary on unshielded quantum propagation (the coherence length <img src="https://latex.codecogs.com/png.latex?%5Cxi_%7B%5Ctext%7Bcoh%7D%7D%20%5Capprox%20100%5C%20%5Ctext%7Bnm%7D">).</p>
+<p>By periodically inserting <strong>molecular couplers every 50 nanometers</strong> along multi-rail interconnects:<br>
+* Any accumulated phase drift or thermal bit-flip on an isolated branch is quenched before it can contaminate the state vector.<br>
+* The computational signals are continuously and passively projected back into the noiseless consensus subspace.</p>
+<p>Much like repeater amplifiers along a transoceanic fiber-optic cable, <strong>periodic couplers can transform an otherwise fragile nanometer-scale quantum state into a macroscopic, centimeter-wide fault-tolerant processing fabric at ambient temperature.</strong></p>
+<hr>
+<p>👉 <strong>Next chapter :</strong><br>
+<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Protobits</category>
+  <category>Error Correction</category>
+  <category>Couplers</category>
+  <guid>https://nicdeclic.com/posts/quantum-error-correction/</guid>
+  <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://nicdeclic.com/posts/quantum-error-correction/error-correction.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
   <title>Quantum Operations Research</title>
@@ -169,7 +1062,7 @@ font-style: inherit;">2</span></span></code></pre></div></div>
 </div>
 <hr>
 <p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
-<div id="8f20d04c" class="cell" data-execution_count="1">
+<div id="f1cefcce" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
@@ -706,7 +1599,7 @@ font-style: inherit;">'2'</span>, op_not.E, op_equ.W)</span>
 background-color: null;
 font-style: inherit;">'2'</span>, op_equ.E, reg_C.W)</span></code></pre></div></div>
 </details>
-<div id="f308909b" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="4daad4e9" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -1274,7 +2167,7 @@ font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0.35</span>)))</span></code></pre></div></div>
 </details>
-<div id="485d233b" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="769c0b7e" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -2020,7 +2913,7 @@ font-style: inherit;">athbf{C} ="</span>, <span class="bu" style="color: null;
 background-color: null;
 font-style: inherit;">str</span>(val_c)</span>
 <span id="cb4-112">)</span></code></pre></div></div>
-<div id="df8d109b" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
+<div id="1d6d2873" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20%5Ctext%7BMeasured%20State:%20%7D%20%5Cmathbf%7BA%7D%20=%202%20,%5Cquad%20%5Cmathbf%7BB%7D%20=%200%20,%5Cquad%20%5Cmathbf%7BC%7D%20=%203%20"></p>
@@ -2044,7 +2937,7 @@ font-style: inherit;">str</span>(val_c)</span>
 <p>Until then, the theoretical path is wide open—and the possibilities are breathtaking.</p>
 <hr>
 <p>👉 <strong>Next chapter :</strong><br>
-<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+<strong><a href="../../posts/quantum-error-correction/index.html">“Quantum Error Correction”</a></strong></p>
 
 
 </section>
@@ -2445,7 +3338,7 @@ font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 </details>
-<div id="123e7294" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="123e7294" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -2762,7 +3655,7 @@ font-style: inherit;">=</span> mol.add_coupler(b7, b12)</span>
 <span id="cb3-39"></span>
 <span id="cb3-40">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="1b9bb652" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="1b9bb652" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -2791,7 +3684,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb4-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="1eeeaafd" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="2">
+<div id="1eeeaafd" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -3278,7 +4171,7 @@ font-style: inherit;">=</span> mol.add_coupler(b27, b15)</span>
 <span id="cb5-56"></span>
 <span id="cb5-57">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="c9f8f3e8" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
+<div id="c9f8f3e8" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="5">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -3307,7 +4200,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb6-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="a29825ac" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="2">
+<div id="a29825ac" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="6">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -8793,7 +9686,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb2-39">    )</span></code></pre></div></div>
 </details>
-<div id="9d847bd4" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
+<div id="9d847bd4" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9109,7 +10002,7 @@ font-style: inherit;">"single"</span>)</span>
 <span id="cb3-40"></span>
 <span id="cb3-41">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="16edbcc6" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
+<div id="16edbcc6" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9135,7 +10028,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="d8ad9e76" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="4">
+<div id="d8ad9e76" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20X_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -9351,7 +10244,7 @@ font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 </details>
-<div id="5a2de688" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="5">
+<div id="5a2de688" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9740,7 +10633,7 @@ font-style: inherit;">"$B1$"</span>)</span>
 <span id="cb6-45"></span>
 <span id="cb6-46">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="2e8f5fba" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="6">
+<div id="2e8f5fba" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9769,7 +10662,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb7-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="2996afa4" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="7">
+<div id="2996afa4" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9850,7 +10743,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="41504db6" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="8">
+<div id="41504db6" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Y_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -10033,7 +10926,7 @@ font-style: inherit;">1</span>])))</span>
 background-color: null;
 font-style: inherit;">"|-"</span>).to(xor_gate.in1))</span></code></pre></div></div>
 </details>
-<div id="05f9213e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="9">
+<div id="05f9213e" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10365,7 +11258,7 @@ font-style: inherit;">"$B2$"</span>)</span>
 <span id="cb10-38"></span>
 <span id="cb10-39">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="0aa7e74b" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="10">
+<div id="0aa7e74b" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10391,7 +11284,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="d16a947e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="11">
+<div id="d16a947e" class="cell quarto-layout-panel" data-execution_count="11" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Z_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -10630,7 +11523,7 @@ font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 </details>
-<div id="99bd1bd3" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="12">
+<div id="99bd1bd3" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -11131,7 +12024,7 @@ font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>) </span></code></pre></div></div>
 </details>
-<div id="b0885371" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="13">
+<div id="b0885371" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -11160,7 +12053,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb14-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="132d56fd" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="14">
+<div id="132d56fd" class="cell quarto-layout-panel" data-execution_count="14" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -11241,7 +12134,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="216c57e4" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="15">
+<div id="216c57e4" class="cell quarto-layout-panel" data-execution_count="15" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20S_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -11569,7 +12462,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb16-46">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="ad42921f" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="16">
+<div id="ad42921f" class="cell quarto-layout-panel" data-execution_count="16" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15318,15 +16211,9 @@ Plants lack a nervous system, yet the sensitive plant (<em>Mimosa pudica</em>) c
 
 
 <p><img src="https://nicdeclic.com/images/quantum-chemistry.jpg" class="img-fluid"></p>
-<div class="text-end">
-<blockquote class="blockquote">
-<p><em>“Harmony is not uniformity… it is cacophony learning to dance.”</em><br>
-— <strong>Professor Alvin</strong></p>
-</blockquote>
-</div>
 <hr>
 <p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
-<div id="5e79198a" class="cell" data-execution_count="1">
+<div id="8f6458af" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
@@ -15634,7 +16521,7 @@ font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0.8</span>) </span></code></pre></div></div>
 </details>
-<div id="f208e153" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="2">
+<div id="312b3bda" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15708,7 +16595,7 @@ font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0.8</span>) </span></code></pre></div></div>
 </details>
-<div id="e03afa52" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="2">
+<div id="eefbd928" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15927,7 +16814,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb4-29">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="8468613d" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="2">
+<div id="9922394a" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15965,7 +16852,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="1f715c01" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
+<div id="ec4a3add" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20&amp;%20%5Cmathbf%7BC%7D%20%5C%5C%20%5Chline%201%20&amp;%200%20&amp;%200%20%5C%5C%201%20&amp;%201%20&amp;%201%20%5C%5C%200%20&amp;%201%20&amp;%200%20%5C%5C%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -16353,7 +17240,7 @@ font-style: inherit;">=</span> mol.add_coupler(b5, b13)</span>
 <span id="cb6-46"></span>
 <span id="cb6-47">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="3970b8c0" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
+<div id="95b20250" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -16539,7 +17426,7 @@ font-style: inherit;">=</span> mol.add_coupler(b8, b2)</span>
 <span id="cb7-27"></span>
 <span id="cb7-28">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="a3bdea13" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="1">
+<div id="63785d31" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -16919,7 +17806,7 @@ font-style: inherit;">0.35</span>])</span>
 <span id="cb8-44"></span>
 <span id="cb8-45">mol.draw()</span></code></pre></div></div>
 </details>
-<div id="8f6fc3a2" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
+<div id="979f0967" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -17295,7 +18182,7 @@ font-style: inherit;">=</span> mol.add_coupler(b4, b13)</span>
 <span id="cb9-50"></span>
 <span id="cb9-51">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="1f9ea791" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
+<div id="cb0d49be" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -18103,7 +18990,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="8b162948" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="2">
+<div id="793d753f" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -18239,7 +19126,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="a2a0ad13" class="cell quarto-layout-panel" data-execution_count="11" data-layout-ncol="2">
+<div id="587cd2f2" class="cell quarto-layout-panel" data-execution_count="11" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Coupler%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%6000''%7D%20&amp;%20%5Ctext%7B%60%6001''%7D%20&amp;%20%5Ctext%7B%60%6010''%7D%20&amp;%20%5Ctext%7B%60%6011''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%6000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%6001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%6010''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%6011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -18418,7 +19305,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="0a0de3f6" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="1">
+<div id="3d873e82" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Xnor%20=%20%5CBig%5C%7B%20M_1%20%5Ccdot%20M_2%20%5Ccdot%20M_3%20%5CBig%5C%7D%20"></p>
@@ -18656,7 +19543,7 @@ font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>) </span></code></pre></div></div>
 </details>
-<div id="891fff5e" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="1">
+<div id="4709d3fc" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -19083,7 +19970,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="471600dc" class="cell quarto-layout-panel" data-execution_count="14" data-layout-ncol="1">
+<div id="8cea9b81" class="cell quarto-layout-panel" data-execution_count="14" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Nor%20=%20%5CBig%5C%7B%20M_1%20%5Ccdot%20M_2%20%5Ccdot%20M_3%20%5Ccdot%20M_4%20%5Ccdot%20M_5%20%5Ccdot%20M_6%20%5CBig%5C%7D%20"></p>
@@ -19152,7 +20039,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="0e8c97e9" class="cell quarto-layout-panel" data-execution_count="15" data-layout-ncol="1">
+<div id="36abe765" class="cell quarto-layout-panel" data-execution_count="15" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20%5Ctext%7BPermute%7D_%7B%5B2,%200,%201%5D%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>

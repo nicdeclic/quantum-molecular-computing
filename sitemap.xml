@@ -14,47 +14,51 @@
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-operations-research/index.html</loc>
-    <lastmod>2026-12-01T21:00:57.673Z</lastmod>
+    <lastmod>2026-12-01T21:20:02.299Z</lastmod>
   </url>
   <url>
-    <loc>https://nicdeclic.com/posts/quantum-chemistry3/index.html</loc>
-    <lastmod>2026-11-25T15:31:25.581Z</lastmod>
+    <loc>https://nicdeclic.com/posts/quantum-error-correction/index.html</loc>
+    <lastmod>2026-12-02T20:54:44.979Z</lastmod>
   </url>
   <url>
-    <loc>https://nicdeclic.com/posts/quantum-chemistry/index.html</loc>
-    <lastmod>2026-10-29T14:38:47.044Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/protobits/index.html</loc>
-    <lastmod>2026-11-25T19:11:00.429Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/boolean-logic/index.html</loc>
-    <lastmod>2026-10-29T14:02:49.641Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/index.html</loc>
-    <lastmod>2026-10-21T20:40:57.202Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/about.html</loc>
-    <lastmod>2026-10-07T20:31:52.570Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/2d-bridge/index.html</loc>
-    <lastmod>2026-11-25T15:44:24.106Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/computing-universe/index.html</loc>
-    <lastmod>2026-10-08T14:08:48.080Z</lastmod>
+    <loc>https://nicdeclic.com/posts/quantum-chemistry2/index.html</loc>
+    <lastmod>2026-11-04T16:45:09.784Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-boolean/index.html</loc>
     <lastmod>2026-11-05T19:10:52.785Z</lastmod>
   </url>
   <url>
-    <loc>https://nicdeclic.com/posts/quantum-chemistry2/index.html</loc>
-    <lastmod>2026-11-04T16:45:09.784Z</lastmod>
+    <loc>https://nicdeclic.com/posts/computing-universe/index.html</loc>
+    <lastmod>2026-10-08T14:08:48.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/2d-bridge/index.html</loc>
+    <lastmod>2026-11-25T15:44:24.106Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/about.html</loc>
+    <lastmod>2026-10-07T20:31:52.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/index.html</loc>
+    <lastmod>2026-10-21T20:40:57.202Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/boolean-logic/index.html</loc>
+    <lastmod>2026-10-29T14:02:49.641Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/protobits/index.html</loc>
+    <lastmod>2026-11-25T19:11:00.429Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/quantum-chemistry/index.html</loc>
+    <lastmod>2026-10-29T14:38:47.044Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/quantum-chemistry3/index.html</loc>
+    <lastmod>2026-12-01T21:22:10.818Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-exceptions/index.html</loc>
@@ -62,7 +66,7 @@
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-set-theory/index.html</loc>
-    <lastmod>2026-11-23T17:26:06.876Z</lastmod>
+    <lastmod>2026-12-01T21:20:38.168Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/qubit-emulation2/index.html</loc>
