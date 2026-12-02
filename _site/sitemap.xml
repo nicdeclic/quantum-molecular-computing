@@ -14,11 +14,11 @@
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-operations-research/index.html</loc>
-    <lastmod>2026-12-01T21:00:57.673Z</lastmod>
+    <lastmod>2026-12-01T21:20:02.299Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-chemistry3/index.html</loc>
-    <lastmod>2026-11-25T15:31:25.581Z</lastmod>
+    <lastmod>2026-12-01T21:22:10.818Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-chemistry/index.html</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-set-theory/index.html</loc>
-    <lastmod>2026-11-23T17:26:06.876Z</lastmod>
+    <lastmod>2026-12-01T21:20:38.168Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/qubit-emulation2/index.html</loc>
@@ -71,5 +71,9 @@
   <url>
     <loc>https://nicdeclic.com/posts/toward-physical/index.html</loc>
     <lastmod>2026-10-29T20:06:12.243Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/quantum-error-correction/index.html</loc>
+    <lastmod>2026-12-02T20:54:44.979Z</lastmod>
   </url>
 </urlset>

@@ -9,11 +9,6 @@ image: "/images/quantum-chemistry.jpg"
 
 ![](/images/quantum-chemistry.jpg)  
 
-::: {.text-end}
-> *"Harmony is not uniformity… it is cacophony learning to dance."*  
-> — **Professor Alvin**
-:::
-
 ---
 
 [![](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb)

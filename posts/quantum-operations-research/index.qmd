@@ -445,4 +445,4 @@ Until then, the theoretical path is wide open—and the possibilities are breath
 ---
 
 👉 **Next chapter :**  
-**["Quantum Set Theory"](/posts/quantum-set-theory/index.html)**
+**["Quantum Error Correction"](/posts/quantum-error-correction/index.html)**
