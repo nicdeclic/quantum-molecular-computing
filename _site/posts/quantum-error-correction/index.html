@@ -244,7 +244,7 @@ window.Quarto = {
 </div>
 <hr>
 <p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
-<div id="28507a5e" class="cell" data-execution_count="1">
+<div id="53159f7f" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -283,7 +283,7 @@ window.Quarto = {
 <p>The boolean logic equation for the majority voter is:</p>
 <p><span class="math display">\[\text{Majority}(A, B, C) = (A \land B) \lor (B \land C) \lor (A \land C)\]</span></p>
 <p>Here is the logic circuit :</p>
-<div id="65b4b64f" class="cell" data-execution_count="2">
+<div id="e92ddffb" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> schemdraw.parsing.logic_parser <span class="im">import</span> logicparse</span>
@@ -292,7 +292,7 @@ window.Quarto = {
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> logicparse(<span class="st">'(A and B) or (B and C) or (A and C)'</span>, outlabel<span class="op">=</span><span class="st">'Out'</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>d.draw()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="139">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="index_files/figure-html/cell-3-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
@@ -334,7 +334,7 @@ P_{\text{error}}^{\text{TMR}} &amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 \\
 <h3 class="anchored" data-anchor-id="modeling-the-coupler-under-noise">Modeling the Coupler under Noise</h3>
 <p>We can model an independent bit-flip channel on a single line using our standard stochastic error matrix:</p>
 <p><span class="math display">\[\text{Flip}(\epsilon) = \begin{bmatrix} 1 - \epsilon &amp; \epsilon \\ \epsilon &amp; 1 - \epsilon \end{bmatrix}\]</span></p>
-<div id="6211453d" class="cell" data-execution_count="3">
+<div id="7303c624" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> schemdraw</span>
@@ -428,7 +428,7 @@ P_{\text{error}}^{\text{TMR}} &amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 \\
 <section id="performance-comparison-voting-vs.-couplers" class="level2">
 <h2 class="anchored" data-anchor-id="performance-comparison-voting-vs.-couplers">Performance Comparison: Voting vs.&nbsp;Couplers</h2>
 <p>Below is a simulation comparing the output error rate of a standard 3-input majority voter versus our 3-line molecular coupler :</p>
-<div id="a637174a" class="cell" data-execution_count="4">
+<div id="3586b7bc" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -502,7 +502,7 @@ P_{\text{error}}^{\text{TMR}} &amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 \\
 <p>Much like repeater amplifiers along a transoceanic fiber-optic cable, <strong>periodic couplers can transform an otherwise fragile nanometer-scale quantum state into a macroscopic, centimeter-wide fault-tolerant processing fabric at ambient temperature.</strong></p>
 <hr>
 <p>👉 <strong>Next chapter :</strong><br>
-<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+<strong><a href="../../posts/quantum-nanotubes/index.html">“Quantum Nanotubes”</a></strong></p>
 
 
 </section>

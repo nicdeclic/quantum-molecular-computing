@@ -288,4 +288,4 @@ Much like repeater amplifiers along a transoceanic fiber-optic cable, **periodic
 ---
 
 👉 **Next chapter :**  
-**["Quantum Set Theory"](/posts/quantum-set-theory/index.html)**
+**["Quantum Nanotubes"](/posts/quantum-nanotubes/index.html)**

@@ -1,0 +1,12 @@
+{
+  "hash": "05d186e82dcd65f3bb1f4e203faf5fdd",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Quantum Nanotubes\"\ndescription: 'Under construction'\nauthor: \"NicDeclic\"\ndate: \"2026-12-03\"\ncategories: [Nanotubes]\nimage: \"nanotube.jpg\"\n---\n\n![](nanotube.jpg)  \n\n::: {.text-end}\n> *“Nothing ever ends. Stories are circles… and circles have no end, only points where they meet.”*  \n> — **Professor Alvin**\n:::\n\n---\n\n::: {#600a96c2 .cell execution_count=1}\n``` {.python .cell-code code-fold=\"true\" code-summary=\"Click to see library imports\"}\nimport sys\nif 'google.colab' in sys.modules:\n    # 1. Download qmc.py from GitHub\n    !wget -q https://raw.githubusercontent.com/nicdeclic/quantum-molecular-computing/main/qmc.py\n    \n    # 2. Download requirements.txt from GitHub\n    !wget -q https://raw.githubusercontent.com/nicdeclic/quantum-molecular-computing/main/requirements.txt\n\n    # 3. Install dependencies\n    !pip install -q -r requirements.txt\n\nsys.path.insert(0, \"../../src\") # Select root directory\nfrom qmc import * # QMC library\n\n%reload_ext autoreload\n%autoreload 2\n```\n:::\n\n\n---\n\n![](/images/construction.png){}\n\n---\n\n---\njupyter:\n  kernelspec:\n    display_name: Python 3 (ipykernel)\n    language: python\n    name: python3\n    path: C:\\Users\\Nick2\\AppData\\Local\\Python\\pythoncore-3.14-64\\share\\jupyter\\kernels\\python3\n---\n",
+    "supporting": [
+      "index_files\\figure-ipynb"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}
