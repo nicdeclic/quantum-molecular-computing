@@ -151,6 +151,220 @@ font-style: inherit;">2</span></span></code></pre></div></div>
   <media:content url="https://nicdeclic.com/posts/quantum-set-theory/quantum-venn-diagram.png" medium="image" type="image/png" height="151" width="144"/>
 </item>
 <item>
+  <title>Quantum Nanotubes</title>
+  <dc:creator>NicDeclic </dc:creator>
+  <link>https://nicdeclic.com/posts/quantom-nanotubes/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><img src="https://nicdeclic.com/posts/quantom-nanotubes/nanotube.jpg" class="img-fluid"></p>
+<div class="text-end">
+<blockquote class="blockquote">
+<p><em>“Nothing ever ends. Stories are circles… and circles have no end, only points where they meet.”</em><br>
+— <strong>Professor Alvin</strong></p>
+</blockquote>
+</div>
+<hr>
+<div id="57024217" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Click to see library imports</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> sys</span>
+<span id="cb1-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'google.colab'</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> sys.modules:</span>
+<span id="cb1-3">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. Download qmc.py from GitHub</span></span>
+<span id="cb1-4">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>wget <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q https:<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span>raw.githubusercontent.com<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>nicdeclic<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>quantum<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>molecular<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>computing<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>main<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>qmc.py</span>
+<span id="cb1-5">    </span>
+<span id="cb1-6">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Download requirements.txt from GitHub</span></span>
+<span id="cb1-7">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>wget <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q https:<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span>raw.githubusercontent.com<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>nicdeclic<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>quantum<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>molecular<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>computing<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>main<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span>requirements.txt</span>
+<span id="cb1-8"></span>
+<span id="cb1-9">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 3. Install dependencies</span></span>
+<span id="cb1-10">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>pip install <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>q <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>r requirements.txt</span>
+<span id="cb1-11"></span>
+<span id="cb1-12">sys.path.insert(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"../../src"</span>) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Select root directory</span></span>
+<span id="cb1-13"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> qmc <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># QMC library</span></span>
+<span id="cb1-14"></span>
+<span id="cb1-15"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span>reload_ext autoreload</span>
+<span id="cb1-16"><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span>autoreload <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span></code></pre></div></div>
+</details>
+</div>
+<hr>
+<p><img src="https://nicdeclic.com/images/construction.png" class="img-fluid"></p>
+<hr>
+<p>Carbon nanotubes (CNTs) are essentially seamless cylindrical rolls of conjugated graphene. Given their extraordinary electrical and mechanical properties, it is natural to ask: <strong>what is their computational role within the Conjugated Carbon Computing (CCC) framework?</strong></p>
+<p>Let us analyze the ground-state resonance manifold of a segment of a carbon nanotube. In the diagram below, the cylindrical tube is unrolled into a two-dimensional sheet for visualization. Keep in mind that the atoms on the far-left edge are physically bonded to the atoms on the far-right edge, forming a closed topological cylinder:</p>
+<p><em>(Placeholder: Schematic showing the resonance modes of the unrolled nanotube segment)</em></p>
+<hr>
+<section id="an-emergent-invariance-topological-bond-conservation" class="level2">
+<h2 class="anchored" data-anchor-id="an-emergent-invariance-topological-bond-conservation">An Emergent Invariance: Topological Bond Conservation</h2>
+<p>When evaluating the resonance structures across the length of the nanotube, an unexpected and remarkable physical conservation law emerges:</p>
+<blockquote class="blockquote">
+<p><strong>If a fixed number of double bonds (<img src="https://latex.codecogs.com/png.latex?%5Cpi">-bonds) is injected at the bottom circumference of the tube, the exact same number of double bonds is guaranteed to appear at the top circumference.</strong></p>
+</blockquote>
+<p>While the spatial distribution of double bonds shifts and delocalizes dynamically across individual atomic columns as the wave resonates, the <strong>total count remains strictly invariant</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Csum_%7B%5Ctext%7Bbottom%7D%7D%20%5Ctext%7BDouble%20Bonds%7D%20=%20%5Csum_%7B%5Ctext%7Btop%7D%7D%20%5Ctext%7BDouble%20Bonds%7D"></p>
+<p>This conservation is geometrically robust:<br>
+* It holds true <strong>regardless of the nanotube’s diameter</strong>.<br>
+* It holds true <strong>regardless of lattice orientation (chirality)</strong>—applying equally to <strong>“Armchair”</strong> configurations (where the carbon perimeter resembles armchairs) and <strong>“Zigzag”</strong> geometries.</p>
+<p>Looking even closer at the cross-sectional slices of the cylinder, this conservation holds true at <strong>every horizontal level</strong> where longitudinal bonds connect the rings. The cross-section behaves as a topological invariant of the electronic wavefunction.</p>
+<hr>
+</section>
+<section id="defect-immunity-extreme-physical-resilience" class="level2">
+<h2 class="anchored" data-anchor-id="defect-immunity-extreme-physical-resilience">Defect Immunity: Extreme Physical Resilience</h2>
+<p>Even more astonishing is how this structure responds to structural damage.</p>
+<p>In a real manufacturing environment, carbon lattices are rarely pristine; they suffer from atomic vacancies (missing carbons) or Stone-Wales topological defects. In a classical copper wire, a physical nick causes a resistance spike or an open circuit.</p>
+<p>In a carbon nanotube under CCC rules, <strong>the signal propagates unimpeded even through severely damaged regions:</strong></p>
+<p>As long as every horizontal cross-section retains at least as many intact carbon bonds as the total number of propagating double bonds, the quantum wave packets find a way through. The delocalized electrons simply detour around the atomic vacancies, and the exact count of double bonds emerges intact on the other side.</p>
+<p><em>(Placeholder: Schematic showing resonance propagation across a damaged nanotube with vacancies)</em></p>
+<p>The nanotube does not transmit a fragile binary bitstream susceptible to single-point failure; it transmits a <strong>resilient, topological unary signal</strong>. From an engineering standpoint, carbon nanotubes form the ideal, self-healing <strong>ballistic data bus</strong>.</p>
+<hr>
+</section>
+<section id="interfacing-unary-buses-with-binary-logic" class="level2">
+<h2 class="anchored" data-anchor-id="interfacing-unary-buses-with-binary-logic">Interfacing Unary Buses with Binary Logic</h2>
+<p>While the nanotube transports data unarily (represented by the collective integer count of active double bonds: <img src="https://latex.codecogs.com/png.latex?0,%201,%202,%20%5Cdots,%20K">), our molecular processors operate primarily in <strong>binary logic</strong> (<img src="https://latex.codecogs.com/png.latex?2%5EN">).</p>
+<p>How do we bridge these two computational domains?</p>
+<p>The solution is conceptually elegant: <strong>we terminate both ends of the nanotube with a Quantum Adder (Population Counter).</strong></p>
+<pre><code> [Binary Input] ---&gt; | Inverted Adder | ===( Unary Nanotube Bus )===&gt; | Direct Adder | ---&gt; [Binary Output]  </code></pre>
+<ul>
+<li><strong>Direct Direction (Unary <img src="https://latex.codecogs.com/png.latex?%5Crightarrow"> Binary):</strong><br>
+At the receiving end, the terminal carbon bonds feed into a molecular quantum adder. The circuit sums the active double bonds and outputs the result as a standard, compact binary integer (<img src="https://latex.codecogs.com/png.latex?%5Csum%20%5Ctext%7Bbonds%7D%20%5Crightarrow%20%5Ctext%7BBinary%7D">).<br>
+</li>
+<li><strong>Reverse Direction (Binary <img src="https://latex.codecogs.com/png.latex?%5Crightarrow"> Unary Superposition):</strong><br>
+At the transmitting end, we deploy the exact same adder in reverse! Feeding a binary integer (say, <code>2</code>) into the output of an inverted adder causes the network to settle into a <strong>coherent quantum superposition of all possible unary arrangements</strong> that contain exactly two double bonds across the nanotube’s circumference.</li>
+</ul>
+<hr>
+</section>
+<section id="braided-bundles" class="level2">
+<h2 class="anchored" data-anchor-id="braided-bundles">Braided Bundles</h2>
+<p>When designing a unary data bus for large numbers, a naive engineering impulse might be to simply build a wider, larger nanotube.</p>
+<p>However, physics penalizes monoliths: as a carbon cylinder swells in diameter, it loses its structural rigidity, becomes prone to mechanical collapse, and its quantum phase coherence blurs.</p>
+<p>The true solution lies in scaling through <strong>modular parallelism: winding multiple, ultra-narrow nanotubes together into a braided bundle (a multi-core quantum rope).</strong></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7BOne%20Monolithic%20Giant%20Tube%7D%20%5Cquad%20%5Cll%20%5Cquad%20%5Ctext%7BA%20Braided%20Fiber%20of%20Tiny%20Nanotubes%7D"></p>
+<p>By bundling several small unary channels side-by-side, we unlock immense advantages:<br>
+* <strong>Higher Quantum Coherence:</strong> Narrow-diameter single-walled nanotubes possess far stronger quantum confinement and ballistic phase stability.<br>
+* <strong>Resilient Distributed Throughput:</strong> Multiple small unaries operate like a residue or multi-channel bus. If a stray defect breaks one tube, the neighboring channels carry on uninterrupted.<br>
+* <strong>Collective Mutual Shielding:</strong> Because adjacent tubes in a bundle physically touch along their outer walls, their delocalized <img src="https://latex.codecogs.com/png.latex?%5Cpi">-electron clouds interact via continuous van der Waals <img src="https://latex.codecogs.com/png.latex?%5Cpi">-<img src="https://latex.codecogs.com/png.latex?%5Cpi"> coupling. The bundle forms a 3D network of <strong>built-in natural Couplers</strong>—allowing adjacent strands to passively correct phase drifts and stabilize each other through proximity resonance.</p>
+<hr>
+</section>
+<section id="the-backbone-of-a-future-quantum-internet" class="level2">
+<h2 class="anchored" data-anchor-id="the-backbone-of-a-future-quantum-internet">The Backbone of a Future Quantum Internet ?</h2>
+<p>Beyond serving as on-chip inter-core data buses, carbon nanotubes possess extraordinary physical properties that make them prime candidates for building a macroscopic <strong>Quantum Internet</strong>:</p>
+<ol type="1">
+<li><strong>Ballistic Room-Temperature Transport:</strong> Electrons within metallic single-walled carbon nanotubes (SWCNTs) travel ballistically—meaning they move without scattering against impurities—over distances of hundreds of micrometers at room temperature.<br>
+</li>
+<li><strong>Native Telecom-Band Photon Emitters:</strong> Carbon nanotubes can be engineered to act as bright, room-temperature <strong>single-photon sources</strong> emitting directly within the standard telecommunication infrared bands (<img src="https://latex.codecogs.com/png.latex?1.3%5C%20%5Cmu%5Ctext%7Bm%7D"> to <img src="https://latex.codecogs.com/png.latex?1.55%5C%20%5Cmu%5Ctext%7Bm%7D">). This enables a molecular CCC processor to optically couple its internal protobit states directly into existing global fiber-optic networks.<br>
+</li>
+<li><strong>Mechanical and Chemical Robustness:</strong> Possessing a tensile strength a hundred times greater than steel, carbon nanotubes can bridge macroscopic distances, span across hostile chemical environments, and link physically separated cryogenic or room-temperature quantum computing clusters.</li>
+</ol>
+<p>Carbon nanotubes are not merely passive structural tubes. In the Conjugated Carbon Computing architecture, they provide the resilient, self-healing arteries that have the potential to connect microscopic molecular processors into planet-scale quantum networks.</p>
+<hr>
+</section>
+<section id="speculations-wild-thoughts" class="level2">
+<h2 class="anchored" data-anchor-id="speculations-wild-thoughts"><img src="https://nicdeclic.com/images/warning.png" class="img-fluid" width="50"> Speculations &amp; Wild Thoughts</h2>
+<ul>
+<li>The Architecture of the Living</li>
+</ul>
+<p>Step back for a moment and look at the natural world: <strong>this braided architecture is everywhere in living matter.</strong></p>
+<p>Nature never routes stress, structural integrity, or critical signals through a single, giant, fragile pipe:<br>
+* <strong>The Cytoskeleton and Axons:</strong> Inside our neurons, information and structural transport along meter-long axonal highways are mediated not by a single thick conduit, but by <strong>braided bundles of parallel microtubules and neurofilaments</strong> (hollow protein cylinders just <img src="https://latex.codecogs.com/png.latex?25%5C%20%5Ctext%7Bnm%7D"> wide, packed together in parallel cables).<br>
+* <strong>Muscles and Tendons:</strong> From microscopic actin-myosin filaments to macroscopic muscle fibers and collagen strands, biological force is always mediated through <strong>hierarchically braided ropes</strong>. The twists cancel mechanical shear stress and prevent structural micro-fractures from propagating.<br>
+* <strong>Deep Ecological Convergence:</strong> Even our modern transoceanic telecommunication cables inadvertently copy this principle: an internet backbone cable is never a single monolithic glass rod, but a tight bundle of dozens of hair-thin optical fibers wrapped in a flexible, armored strand.</p>
+<p>It is deeply moving to realize that when we push the mathematics of Conjugated Carbon Computing to its ultimate architectural limits, <strong>we do not end up with cold, alien machines.</strong></p>
+<p>We end up with braided, living filaments that look and behave exactly like the structural fabrics evolution has perfected over four billion years.</p>
+<p>Perhaps the true future of computation is not about imposing arbitrary silicon grids onto reality, but about learning to weave the very same ropes that life uses to knit the fabric of the living world.</p>
+<hr>
+<p>👉 <strong>Next chapter :</strong><br>
+<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Nanotubes</category>
+  <guid>https://nicdeclic.com/posts/quantom-nanotubes/</guid>
+  <pubDate>Thu, 03 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://nicdeclic.com/posts/quantom-nanotubes/nanotube.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
   <title>Quantum Error Correction</title>
   <dc:creator>NicDeclic </dc:creator>
   <link>https://nicdeclic.com/posts/quantum-error-correction/</link>
@@ -169,7 +383,7 @@ font-style: inherit;">2</span></span></code></pre></div></div>
 </div>
 <hr>
 <p><a href="https://colab.research.google.com/github/nicdeclic/quantum-molecular-computing/blob/main/posts/quantum-chemistry/index.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
-<div id="28507a5e" class="cell" data-execution_count="1">
+<div id="53159f7f" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
@@ -286,7 +500,7 @@ font-style: inherit;">2</span></span></code></pre></div></div>
 <p>The boolean logic equation for the majority voter is:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7BMajority%7D(A,%20B,%20C)%20=%20(A%20%5Cland%20B)%20%5Clor%20(B%20%5Cland%20C)%20%5Clor%20(A%20%5Cland%20C)"></p>
 <p>Here is the logic circuit :</p>
-<div id="65b4b64f" class="cell" data-execution_count="2">
+<div id="e92ddffb" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="im" style="color: #00769E;
@@ -309,7 +523,7 @@ background-color: null;
 font-style: inherit;">'Out'</span>)</span>
 <span id="cb2-5">d.draw()</span></code></pre></div></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="139">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://nicdeclic.com/posts/quantum-error-correction/index_files/figure-html/cell-3-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
@@ -347,7 +561,7 @@ There is <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7B3%7D%7B3%7D%2
 <h3 class="anchored" data-anchor-id="modeling-the-coupler-under-noise">Modeling the Coupler under Noise</h3>
 <p>We can model an independent bit-flip channel on a single line using our standard stochastic error matrix:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7BFlip%7D(%5Cepsilon)%20=%20%5Cbegin%7Bbmatrix%7D%201%20-%20%5Cepsilon%20&amp;%20%5Cepsilon%20%5C%5C%20%5Cepsilon%20&amp;%201%20-%20%5Cepsilon%20%5Cend%7Bbmatrix%7D"></p>
-<div id="6211453d" class="cell" data-execution_count="3">
+<div id="7303c624" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
@@ -702,7 +916,7 @@ font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 <section id="performance-comparison-voting-vs.-couplers" class="level2">
 <h2 class="anchored" data-anchor-id="performance-comparison-voting-vs.-couplers">Performance Comparison: Voting vs.&nbsp;Couplers</h2>
 <p>Below is a simulation comparing the output error rate of a standard 3-input majority voter versus our 3-line molecular coupler :</p>
-<div id="a637174a" class="cell" data-execution_count="4">
+<div id="3586b7bc" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="im" style="color: #00769E;
@@ -1030,7 +1244,7 @@ font-style: inherit;">10</span>)</span>
 <p>Much like repeater amplifiers along a transoceanic fiber-optic cable, <strong>periodic couplers can transform an otherwise fragile nanometer-scale quantum state into a macroscopic, centimeter-wide fault-tolerant processing fabric at ambient temperature.</strong></p>
 <hr>
 <p>👉 <strong>Next chapter :</strong><br>
-<strong><a href="../../posts/quantum-set-theory/index.html">“Quantum Set Theory”</a></strong></p>
+<strong><a href="../../posts/quantum-nanotubes/index.html">“Quantum Nanotubes”</a></strong></p>
 
 
 </section>
@@ -7030,7 +7244,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb2-76">    )</span></code></pre></div></div>
 </details>
-<div id="8a6cf0f7" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="8a6cf0f7" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -7057,7 +7271,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="c9880d3c" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="c9880d3c" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Hadamard_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -7412,7 +7626,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb4-106">    )</span></code></pre></div></div>
 </details>
-<div id="941cd118" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
+<div id="941cd118" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -7439,7 +7653,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="7d99b456" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
+<div id="7d99b456" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="5">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20T_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200.5%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200.5%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200.5%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200.5%20&amp;%200%20&amp;%200%20&amp;%200.5%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -7686,7 +7900,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb6-57">        )</span></code></pre></div></div>
 </details>
-<div id="de69c847" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
+<div id="de69c847" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="6">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -7983,7 +8197,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb7-91">    )</span></code></pre></div></div>
 </details>
-<div id="b40cbe99" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="1">
+<div id="b40cbe99" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="7">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -8310,7 +8524,7 @@ font-style: inherit;"># Route AND gate output down into the top input of the XOR
 background-color: null;
 font-style: inherit;">"-|"</span>).at(and_gate.out).to(xor_gate.in1))</span></code></pre></div></div>
 </details>
-<div id="531c070d" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
+<div id="531c070d" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="8">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -8741,7 +8955,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb9-104">        )</span></code></pre></div></div>
 </details>
-<div id="48cd5ed1" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
+<div id="48cd5ed1" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="9">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -9012,7 +9226,7 @@ font-style: inherit;">=</span> proto2.to_qubit()</span>
 <span id="cb10-34"></span>
 <span id="cb10-35">display(recovered)</span></code></pre></div></div>
 </details>
-<div id="28ac9dcd" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="1">
+<div id="28ac9dcd" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="10">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <pre><code>array([[1.+0.j, 0.+0.j]])</code></pre>
@@ -9686,7 +9900,7 @@ background-color: null;
 font-style: inherit;">"right"</span>)</span>
 <span id="cb2-39">    )</span></code></pre></div></div>
 </details>
-<div id="9d847bd4" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="9d847bd4" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10002,7 +10216,7 @@ font-style: inherit;">"single"</span>)</span>
 <span id="cb3-40"></span>
 <span id="cb3-41">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="16edbcc6" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="16edbcc6" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10028,7 +10242,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="d8ad9e76" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
+<div id="d8ad9e76" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20X_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -10244,7 +10458,7 @@ font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 </details>
-<div id="5a2de688" class="cell quarto-layout-panel" data-execution_count="5" data-layout-ncol="1">
+<div id="5a2de688" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="5">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10633,7 +10847,7 @@ font-style: inherit;">"$B1$"</span>)</span>
 <span id="cb6-45"></span>
 <span id="cb6-46">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="2e8f5fba" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
+<div id="2e8f5fba" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="6">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10662,7 +10876,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb7-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="2996afa4" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="2">
+<div id="2996afa4" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="7">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -10743,7 +10957,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="41504db6" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
+<div id="41504db6" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="8">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Y_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -10926,7 +11140,7 @@ font-style: inherit;">1</span>])))</span>
 background-color: null;
 font-style: inherit;">"|-"</span>).to(xor_gate.in1))</span></code></pre></div></div>
 </details>
-<div id="05f9213e" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
+<div id="05f9213e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="9">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -11258,7 +11472,7 @@ font-style: inherit;">"$B2$"</span>)</span>
 <span id="cb10-38"></span>
 <span id="cb10-39">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="0aa7e74b" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="1">
+<div id="0aa7e74b" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="10">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -11284,7 +11498,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="d16a947e" class="cell quarto-layout-panel" data-execution_count="11" data-layout-ncol="1">
+<div id="d16a947e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="11">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20Z_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -11523,7 +11737,7 @@ font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>))</span></code></pre></div></div>
 </details>
-<div id="99bd1bd3" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="1">
+<div id="99bd1bd3" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="12">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -12024,7 +12238,7 @@ font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>) </span></code></pre></div></div>
 </details>
-<div id="b0885371" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="1">
+<div id="b0885371" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="13">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -12053,7 +12267,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb14-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="132d56fd" class="cell quarto-layout-panel" data-execution_count="14" data-layout-ncol="2">
+<div id="132d56fd" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="14">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -12134,7 +12348,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="216c57e4" class="cell quarto-layout-panel" data-execution_count="15" data-layout-ncol="1">
+<div id="216c57e4" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="15">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20S_%7Bproto%7D%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccccccccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%60000''%7D%20&amp;%20%5Ctext%7B%60%60001''%7D%20&amp;%20%5Ctext%7B%60%60010''%7D%20&amp;%20%5Ctext%7B%60%60011''%7D%20&amp;%20%5Ctext%7B%60%60100''%7D%20&amp;%20%5Ctext%7B%60%60101''%7D%20&amp;%20%5Ctext%7B%60%60110''%7D%20&amp;%20%5Ctext%7B%60%60111''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%60000''%7D%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60001''%7D%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60010''%7D%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60011''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60100''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60101''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%20%5Ctext%7B%60%60110''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%20%5Ctext%7B%60%60111''%7D%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -12462,7 +12676,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb16-46">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="ad42921f" class="cell quarto-layout-panel" data-execution_count="16" data-layout-ncol="2">
+<div id="ad42921f" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="16">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -14906,7 +15120,7 @@ font-style: inherit;">"B"</span>)</span>
 <span id="cb2-22"></span>
 <span id="cb2-23">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="be5f749e" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="be5f749e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -14953,7 +15167,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb3-8">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="7e76201f" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="7e76201f" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15146,7 +15360,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="9c380920" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="1">
+<div id="9c380920" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20A%20%5Cotimes%20B%20=%20%5CBig%5C%7B%20%5Ctext%7B%60%6000''%7D%20+%20%5Ctext%7B%60%6011''%7D%20%5CBig%5C%7D%20"></p>
@@ -15611,7 +15825,7 @@ font-style: inherit;">"B"</span>)</span>
 <span id="cb2-22"></span>
 <span id="cb2-23">mol.draw() </span></code></pre></div></div>
 </details>
-<div id="8bc6eeef" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="1">
+<div id="8bc6eeef" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15961,7 +16175,7 @@ font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1.5</span>) </span></code></pre></div></div>
 </details>
-<div id="a4ade8b3" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
+<div id="a4ade8b3" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -15994,7 +16208,7 @@ font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1.5</span>) </span></code></pre></div></div>
 </details>
-<div id="7dd8d810" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="2">
+<div id="7dd8d810" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -20495,7 +20709,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb2-32">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="44dde81b" class="cell quarto-layout-panel" data-layout-ncol="3" data-execution_count="2">
+<div id="44dde81b" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -20525,7 +20739,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="716a3935" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="3">
+<div id="716a3935" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20%5C%5C%20%5Chline%200%20&amp;%201%20%5C%5C%200%20&amp;%200%20%5C%5C%201%20&amp;%200%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -20625,7 +20839,7 @@ font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>))</span></code></pre></div></div>
 </details>
-<div id="db05b79d" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="6">
+<div id="db05b79d" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%20DoubleHoneycomb%20=%20%20%5Cbegin%7Barray%7D%7Br%7Ccc%7C%7D%20%5Ctext%7B%7D%20&amp;%20%5Ctext%7B%60%600''%7D%20&amp;%20%5Ctext%7B%60%601''%7D%20%5C%5C%20%20%5Chline%20%5Ctext%7B%60%600''%7D%20&amp;%200.5%20&amp;%200.5%20%5C%5C%20%5Ctext%7B%60%601''%7D%20&amp;%201%20&amp;%200%20%5C%5C%20%20%5Chline%20%5Cend%7Barray%7D%20%20"></p>
@@ -20958,7 +21172,7 @@ background-color: null;
 font-style: inherit;"># Draw with Schemdraw</span></span>
 <span id="cb7-36">mol.draw()</span></code></pre></div></div>
 </details>
-<div id="4d85f4c7" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="7">
+<div id="4d85f4c7" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -21169,7 +21383,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb8-26">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="c563257e" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="8">
+<div id="c563257e" class="cell quarto-layout-panel" data-execution_count="8" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -21212,7 +21426,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="217d2502" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="9">
+<div id="217d2502" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7Cc%7Cc%7Cc%7Cc%7Cc%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20&amp;%20%5Cmathbf%7BC%7D%20&amp;%20%5Cmathbf%7BD1%7D%20&amp;%20%5Cmathbf%7BD2%7D%20&amp;%20%5Cmathbf%7BE1%7D%20&amp;%20%5Cmathbf%7BE2%7D%20&amp;%20%5Cmathbf%7BF1%7D%20&amp;%20%5Cmathbf%7BF2%7D%20%5C%5C%20%5Chline%200%20&amp;%201%20&amp;%200%20&amp;%201%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%200%20&amp;%200%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%201%20&amp;%200%20&amp;%200%20%5C%5C%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%201%20&amp;%201%20%5C%5C%201%20&amp;%201%20&amp;%201%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -21434,7 +21648,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb10-29">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="5c03a6b8" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="10">
+<div id="5c03a6b8" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -21635,7 +21849,7 @@ font-style: inherit;"># Route branch down into bottom gate (in1)</span></span>
 background-color: null;
 font-style: inherit;">"-|"</span>).at(input_A.end).to(bottom_gate.in1))</span></code></pre></div></div>
 </details>
-<div id="3548c860" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="11">
+<div id="3548c860" class="cell quarto-layout-panel" data-execution_count="11" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-left">
@@ -21990,7 +22204,7 @@ background-color: null;
 font-style: inherit;"># Draw with Schemdraw</span></span>
 <span id="cb12-47">mol.draw()</span></code></pre></div></div>
 </details>
-<div id="8f4fe265" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="12">
+<div id="8f4fe265" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-left">
@@ -22257,7 +22471,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb13-32">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="bdcf804e" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="13">
+<div id="bdcf804e" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -22992,7 +23206,7 @@ font-style: inherit;">"double"</span></span>
 <span id="cb3-27"></span>
 <span id="cb3-28">mol.draw()</span></code></pre></div></div>
 </details>
-<div id="616eb078" class="cell quarto-layout-panel" data-layout-ncol="3" data-execution_count="3">
+<div id="616eb078" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -23396,7 +23610,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb6-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="817c067b" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="6">
+<div id="817c067b" class="cell quarto-layout-panel" data-execution_count="6" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -23419,7 +23633,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="92b96beb" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="7">
+<div id="92b96beb" class="cell quarto-layout-panel" data-execution_count="7" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20%5C%5C%20%5Chline%200%20&amp;%201%20%5C%5C%201%20&amp;%200%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -23624,7 +23838,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb9-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="ec46d289" class="cell quarto-layout-panel" data-layout-ncol="4" data-execution_count="9">
+<div id="ec46d289" class="cell quarto-layout-panel" data-execution_count="9" data-layout-ncol="4">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -23661,7 +23875,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="e683e4b0" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="10">
+<div id="e683e4b0" class="cell quarto-layout-panel" data-execution_count="10" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20&amp;%20%5Cmathbf%7BC%7D%20%5C%5C%20%5Chline%200%20&amp;%200%20&amp;%201%20%5C%5C%200%20&amp;%201%20&amp;%200%20%5C%5C%201%20&amp;%200%20&amp;%200%20%5C%5C%201%20&amp;%201%20&amp;%201%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -23878,7 +24092,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb12-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="b0960598" class="cell quarto-layout-panel" data-layout-ncol="3" data-execution_count="12">
+<div id="b0960598" class="cell quarto-layout-panel" data-execution_count="12" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -23924,7 +24138,7 @@ font-style: inherit;">enumerate</span>(all_resonances):</span>
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1">CarbonMolecule.resonance_table(all_resonances)</span></code></pre></div></div>
 </details>
-<div id="99a4d94a" class="cell quarto-layout-panel" data-layout-ncol="1" data-execution_count="13">
+<div id="99a4d94a" class="cell quarto-layout-panel" data-execution_count="13" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7B%7Cc%7Cc%7Cc%7Cc%7C%7D%20%5Chline%20%5Cmathbf%7BA%7D%20&amp;%20%5Cmathbf%7BB%7D%20&amp;%20%5Cmathbf%7BC%7D%20&amp;%20%5Cmathbf%7BD%7D%20%5C%5C%20%5Chline%200%20&amp;%200%20&amp;%200%20&amp;%200%20%5C%5C%200%20&amp;%201%20&amp;%200%20&amp;%201%20%5C%5C%200%20&amp;%201%20&amp;%201%20&amp;%200%20%5C%5C%201%20&amp;%200%20&amp;%200%20&amp;%201%20%5C%5C%201%20&amp;%200%20&amp;%201%20&amp;%200%20%5C%5C%20%5Chline%20%5Cend%7Barray%7D"></p>
@@ -26486,7 +26700,7 @@ background-color: null;
 font-style: inherit;"># Draw with Schemdraw</span></span>
 <span id="cb2-95">mol3.draw()</span></code></pre></div></div>
 </details>
-<div id="ddbeef56" class="cell quarto-layout-panel" data-layout-ncol="3" data-execution_count="2">
+<div id="ddbeef56" class="cell quarto-layout-panel" data-execution_count="2" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -26543,7 +26757,7 @@ background-color: null;
 font-style: inherit;">enumerate</span>(all_resonances):</span>
 <span id="cb3-4">    res_mol.draw() </span></code></pre></div></div>
 </details>
-<div id="e8a194fc" class="cell quarto-layout-panel" data-layout-ncol="3" data-execution_count="3">
+<div id="e8a194fc" class="cell quarto-layout-panel" data-execution_count="3" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
