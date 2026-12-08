@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quick-intro/index.html</loc>
-    <lastmod>2026-11-24T14:54:39.941Z</lastmod>
+    <lastmod>2026-12-08T17:29:28.913Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/qubit-emulation/index.html</loc>
@@ -29,28 +29,32 @@
     <lastmod>2026-11-05T19:10:52.785Z</lastmod>
   </url>
   <url>
-    <loc>https://nicdeclic.com/posts/computing-universe/index.html</loc>
-    <lastmod>2026-10-08T14:08:48.080Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/2d-bridge/index.html</loc>
-    <lastmod>2026-11-25T15:44:24.106Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/about.html</loc>
-    <lastmod>2026-10-07T20:31:52.570Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/index.html</loc>
-    <lastmod>2026-10-21T20:40:57.202Z</lastmod>
+    <loc>https://nicdeclic.com/posts/protobits/index.html</loc>
+    <lastmod>2026-11-25T19:11:00.429Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/boolean-logic/index.html</loc>
     <lastmod>2026-10-29T14:02:49.641Z</lastmod>
   </url>
   <url>
-    <loc>https://nicdeclic.com/posts/protobits/index.html</loc>
-    <lastmod>2026-11-25T19:11:00.429Z</lastmod>
+    <loc>https://nicdeclic.com/index.html</loc>
+    <lastmod>2026-10-21T20:40:57.202Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/about.html</loc>
+    <lastmod>2026-10-07T20:31:52.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/2d-bridge/index.html</loc>
+    <lastmod>2026-11-25T15:44:24.106Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/computing-universe/index.html</loc>
+    <lastmod>2026-10-08T14:08:48.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nicdeclic.com/posts/quantom-nanotubes/index.html</loc>
+    <lastmod>2026-12-08T20:46:53.294Z</lastmod>
   </url>
   <url>
     <loc>https://nicdeclic.com/posts/quantum-chemistry/index.html</loc>
@@ -75,9 +79,5 @@
   <url>
     <loc>https://nicdeclic.com/posts/toward-physical/index.html</loc>
     <lastmod>2026-10-29T20:06:12.243Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nicdeclic.com/posts/quantom-nanotubes/index.html</loc>
-    <lastmod>2026-12-03T15:36:50.773Z</lastmod>
   </url>
 </urlset>

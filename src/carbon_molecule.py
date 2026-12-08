@@ -53,6 +53,7 @@ class Coupler:
     """Represents an interaction or coupling between two bonds."""
     bond1: Bond
     bond2: Bond
+    visible: bool = True
     ctrl1: Optional[Tuple[float, float]] = None  # point 1 override
     ctrl2: Optional[Tuple[float, float]] = None  # point 2 override
     label: str = ""
@@ -137,12 +138,12 @@ class CarbonMolecule:
     # ==========================================
     def add_coupler(self, bond1: Bond, bond2: Bond, 
                     ctrl1: Optional[Tuple[float, float]] = None,
-                    ctrl2: Optional[Tuple[float, float]] = None,
-                    label: str = "") -> Coupler:
+                    ctrl2: Optional[Tuple[float, float]] = None,            
+                    label: str = "", visible: bool = True) -> Coupler:
         """Creates an interaction link between two bonds."""
         if bond1 not in self.bonds or bond2 not in self.bonds:
             raise ValueError("Both bonds must exist in this molecule.")
-        coupler = Coupler(bond1=bond1, bond2=bond2, ctrl1=ctrl1, ctrl2=ctrl2, label=label)
+        coupler = Coupler(bond1=bond1, bond2=bond2, ctrl1=ctrl1, ctrl2=ctrl2, label=label, visible=visible)
         self.couplers.append(coupler)
         return coupler
 
@@ -302,6 +303,9 @@ class CarbonMolecule:
 
         # 2. Draw Couplers (Centered, parallel dashed blue line from P1 to P2)
         for c in self.couplers:
+            if not c.visible:
+                continue
+                
             b1 = c.bond1
             b2 = c.bond2
 
@@ -452,7 +456,7 @@ class CarbonMolecule:
                         return False
             return True
 
-        def backtrack(index: int):
+        def backtrack(index: int):                        
             if not is_valid_partial():
                 return
 
@@ -465,7 +469,7 @@ class CarbonMolecule:
 
             # Try 'single' (0) first, then 'double' (1)
             current_assignment[bond] = "single"
-            backtrack(index + 1)
+            backtrack(index + 1)            
 
             current_assignment[bond] = "double"
             backtrack(index + 1)

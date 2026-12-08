@@ -241,7 +241,7 @@ window.Quarto = {
 </blockquote>
 </div>
 <hr>
-<div id="57024217" class="cell" data-execution_count="1">
+<div id="f1a821f6" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Click to see library imports</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -263,11 +263,15 @@ window.Quarto = {
 </details>
 </div>
 <hr>
-<p><img src="../../images/construction.png" class="img-fluid"></p>
-<hr>
 <p>Carbon nanotubes (CNTs) are essentially seamless cylindrical rolls of conjugated graphene. Given their extraordinary electrical and mechanical properties, it is natural to ask: <strong>what is their computational role within the Conjugated Carbon Computing (CCC) framework?</strong></p>
-<p>Let us analyze the ground-state resonance manifold of a segment of a carbon nanotube. In the diagram below, the cylindrical tube is unrolled into a two-dimensional sheet for visualization. Keep in mind that the atoms on the far-left edge are physically bonded to the atoms on the far-right edge, forming a closed topological cylinder:</p>
-<p><em>(Placeholder: Schematic showing the resonance modes of the unrolled nanotube segment)</em></p>
+<p>Let us analyze the ground-state resonance manifold of a segment of a carbon nanotube.</p>
+<p>In the diagrams below, the cylindrical tube is unrolled into a two-dimensional sheet for visualization. Keep in mind that the atoms on the far-left edge are physically bonded to the atoms on the far-right edge, forming a closed topological cylinder:</p>
+<p>Diagram 1:<br>
+<img src="nanotube1.png" class="img-fluid quarto-figure quarto-figure-&quot;center" width="600"></p>
+<p>Diagram 2:<br>
+<img src="nanotube2.png" class="img-fluid quarto-figure quarto-figure-&quot;center" width="600"></p>
+<p>Diagram 3:<br>
+<img src="nanotube3.png" class="img-fluid quarto-figure quarto-figure-&quot;center" width="600"></p>
 <hr>
 <section id="an-emergent-invariance-topological-bond-conservation" class="level2">
 <h2 class="anchored" data-anchor-id="an-emergent-invariance-topological-bond-conservation">An Emergent Invariance: Topological Bond Conservation</h2>
@@ -289,23 +293,40 @@ window.Quarto = {
 <p>In a real manufacturing environment, carbon lattices are rarely pristine; they suffer from atomic vacancies (missing carbons) or Stone-Wales topological defects. In a classical copper wire, a physical nick causes a resistance spike or an open circuit.</p>
 <p>In a carbon nanotube under CCC rules, <strong>the signal propagates unimpeded even through severely damaged regions:</strong></p>
 <p>As long as every horizontal cross-section retains at least as many intact carbon bonds as the total number of propagating double bonds, the quantum wave packets find a way through. The delocalized electrons simply detour around the atomic vacancies, and the exact count of double bonds emerges intact on the other side.</p>
-<p><em>(Placeholder: Schematic showing resonance propagation across a damaged nanotube with vacancies)</em></p>
-<p>The nanotube does not transmit a fragile binary bitstream susceptible to single-point failure; it transmits a <strong>resilient, topological unary signal</strong>. From an engineering standpoint, carbon nanotubes form the ideal, self-healing <strong>ballistic data bus</strong>.</p>
+<div class="quarto-figure quarto-figure-&quot;center">
+<figure class="figure">
+<p><img src="nanotube-holes.png" class="img-fluid quarto-figure quarto-figure-&quot;center figure-img" width="600"></p>
+</figure>
+</div>
+<p>The nanotube does not transmit a fragile binary bitstream susceptible to single-point failure; it transmits a <strong>resilient, topological unary signal</strong>.</p>
+<p>Because the information is encoded purely as the <strong>total sum</strong> of double bonds across the circumference, the signal possesses an extraordinary geometric immunity:</p>
+<ul>
+<li><strong>Spatial displacement is not an error:</strong> If thermal noise or a physical defect nudges a double bond to a neighboring carbon on the same circumference, the total sum remains strictly identical—the transmitted unary integer is completely unaffected.<br>
+</li>
+<li><strong>Corrupting the sum is energetically forbidden:</strong> To actually corrupt the data, environmental noise would have to create or destroy a double bond out of thin air. In a neutral, closed conjugated framework, this would require ripping apart the local valency and forcing high-energy charged defects (<span class="math inline">\(C^+\)</span> or <span class="math inline">\(C^-\)</span>)—a catastrophic electrostatic penalty that thermal noise at ambient temperature cannot spontaneously pay.</li>
+</ul>
+<p>The physical probability of a logical error occurring along the nanotube is therefore virtually zero. From an engineering standpoint, carbon nanotubes form an inherently self-checking, self-healing <strong>ballistic data bus</strong>.</p>
 <hr>
 </section>
 <section id="interfacing-unary-buses-with-binary-logic" class="level2">
 <h2 class="anchored" data-anchor-id="interfacing-unary-buses-with-binary-logic">Interfacing Unary Buses with Binary Logic</h2>
 <p>While the nanotube transports data unarily (represented by the collective integer count of active double bonds: <span class="math inline">\(0, 1, 2, \dots, K\)</span>), our molecular processors operate primarily in <strong>binary logic</strong> (<span class="math inline">\(2^N\)</span>).</p>
 <p>How do we bridge these two computational domains?</p>
-<p>The solution is conceptually elegant: <strong>we terminate both ends of the nanotube with a Quantum Adder (Population Counter).</strong></p>
-<pre><code> [Binary Input] ---&gt; | Inverted Adder | ===( Unary Nanotube Bus )===&gt; | Direct Adder | ---&gt; [Binary Output]  </code></pre>
+<p>The solution is conceptually elegant: <strong>we terminate both ends of the nanotube with a Quantum Adder:</strong></p>
+<div class="quarto-figure quarto-figure-&quot;center">
+<figure class="figure">
+<p><img src="nanotube-symbol.png" class="img-fluid quarto-figure quarto-figure-&quot;center figure-img" width="800"></p>
+</figure>
+</div>
 <ul>
 <li><strong>Direct Direction (Unary <span class="math inline">\(\rightarrow\)</span> Binary):</strong><br>
-At the receiving end, the terminal carbon bonds feed into a molecular quantum adder. The circuit sums the active double bonds and outputs the result as a standard, compact binary integer (<span class="math inline">\(\sum \text{bonds} \rightarrow \text{Binary}\)</span>).<br>
+At the right end, the terminal carbon bonds feed into a molecular quantum adder. The circuit sums the active double bonds and outputs the result as a standard, compact binary integer (<span class="math inline">\(\sum \text{bonds} \rightarrow \text{Binary}\)</span>).<br>
 </li>
 <li><strong>Reverse Direction (Binary <span class="math inline">\(\rightarrow\)</span> Unary Superposition):</strong><br>
-At the transmitting end, we deploy the exact same adder in reverse! Feeding a binary integer (say, <code>2</code>) into the output of an inverted adder causes the network to settle into a <strong>coherent quantum superposition of all possible unary arrangements</strong> that contain exactly two double bonds across the nanotube’s circumference.</li>
+At the left end, we deploy the exact same adder in reverse! Feeding a binary integer into the output of an inverted adder causes the network to settle into a <strong>coherent quantum superposition of all possible unary arrangements</strong> that contain the same amount of double bonds across the nanotube’s circumference.</li>
 </ul>
+<p>By employing an adder on one end and an identical reversed adder at the other end, the communication channel achieves perfect physical reciprocity.</p>
+<p>In telecommunications, this geometric symmetry guarantees seamless impedance matching, suppresses reflection echoes, and naturally undoes transmission dispersion. The receiver acts as the time-reversed mirror of the transmitter, creating a self-correcting, natively bidirectional quantum link.</p>
 <hr>
 </section>
 <section id="braided-bundles" class="level2">
@@ -324,13 +345,14 @@ At the transmitting end, we deploy the exact same adder in reverse! Feeding a bi
 <h2 class="anchored" data-anchor-id="the-backbone-of-a-future-quantum-internet">The Backbone of a Future Quantum Internet ?</h2>
 <p>Beyond serving as on-chip inter-core data buses, carbon nanotubes possess extraordinary physical properties that make them prime candidates for building a macroscopic <strong>Quantum Internet</strong>:</p>
 <ol type="1">
-<li><strong>Ballistic Room-Temperature Transport:</strong> Electrons within metallic single-walled carbon nanotubes (SWCNTs) travel ballistically—meaning they move without scattering against impurities—over distances of hundreds of micrometers at room temperature.<br>
+<li><strong>Ballistic Room-Temperature Transport:</strong> Electrons within metallic single-walled carbon nanotubes (SWCNTs) travel ballistically—meaning they move without scattering.<br>
 </li>
 <li><strong>Native Telecom-Band Photon Emitters:</strong> Carbon nanotubes can be engineered to act as bright, room-temperature <strong>single-photon sources</strong> emitting directly within the standard telecommunication infrared bands (<span class="math inline">\(1.3\ \mu\text{m}\)</span> to <span class="math inline">\(1.55\ \mu\text{m}\)</span>). This enables a molecular CCC processor to optically couple its internal protobit states directly into existing global fiber-optic networks.<br>
 </li>
 <li><strong>Mechanical and Chemical Robustness:</strong> Possessing a tensile strength a hundred times greater than steel, carbon nanotubes can bridge macroscopic distances, span across hostile chemical environments, and link physically separated cryogenic or room-temperature quantum computing clusters.</li>
 </ol>
 <p>Carbon nanotubes are not merely passive structural tubes. In the Conjugated Carbon Computing architecture, they provide the resilient, self-healing arteries that have the potential to connect microscopic molecular processors into planet-scale quantum networks.</p>
+<p>It points toward a profound transformation in how we conceptualize hardware: <strong>a future where the transmission cable becomes every bit as intelligent, adaptive, and computationally capable as the processor itself.</strong></p>
 <hr>
 </section>
 <section id="speculations-wild-thoughts" class="level2">

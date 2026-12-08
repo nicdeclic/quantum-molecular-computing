@@ -42,15 +42,20 @@ from qmc import * # QMC library
 
 ---
 
-![](/images/construction.png){}
-
----
-
 Carbon nanotubes (CNTs) are essentially seamless cylindrical rolls of conjugated graphene. Given their extraordinary electrical and mechanical properties, it is natural to ask: **what is their computational role within the Conjugated Carbon Computing (CCC) framework?**  
 
-Let us analyze the ground-state resonance manifold of a segment of a carbon nanotube. In the diagram below, the cylindrical tube is unrolled into a two-dimensional sheet for visualization. Keep in mind that the atoms on the far-left edge are physically bonded to the atoms on the far-right edge, forming a closed topological cylinder:  
+Let us analyze the ground-state resonance manifold of a segment of a carbon nanotube.  
 
-*(Placeholder: Schematic showing the resonance modes of the unrolled nanotube segment)*  
+In the diagrams below, the cylindrical tube is unrolled into a two-dimensional sheet for visualization. Keep in mind that the atoms on the far-left edge are physically bonded to the atoms on the far-right edge, forming a closed topological cylinder:  
+
+Diagram 1:  
+![](nanotube1.png){width=600px fig-align="center}
+
+Diagram 2:  
+![](nanotube2.png){width=600px fig-align="center}
+
+Diagram 3:  
+![](nanotube3.png){width=600px fig-align="center}
 
 ---
 
@@ -82,9 +87,16 @@ In a carbon nanotube under CCC rules, **the signal propagates unimpeded even thr
 
 As long as every horizontal cross-section retains at least as many intact carbon bonds as the total number of propagating double bonds, the quantum wave packets find a way through. The delocalized electrons simply detour around the atomic vacancies, and the exact count of double bonds emerges intact on the other side.  
 
-*(Placeholder: Schematic showing resonance propagation across a damaged nanotube with vacancies)*  
+![](nanotube-holes.png){width=600px fig-align="center}
 
-The nanotube does not transmit a fragile binary bitstream susceptible to single-point failure; it transmits a **resilient, topological unary signal**. From an engineering standpoint, carbon nanotubes form the ideal, self-healing **ballistic data bus**.  
+The nanotube does not transmit a fragile binary bitstream susceptible to single-point failure; it transmits a **resilient, topological unary signal**. 
+
+Because the information is encoded purely as the **total sum** of double bonds across the circumference, the signal possesses an extraordinary geometric immunity:  
+
+* **Spatial displacement is not an error:** If thermal noise or a physical defect nudges a double bond to a neighboring carbon on the same circumference, the total sum remains strictly identical—the transmitted unary integer is completely unaffected.  
+* **Corrupting the sum is energetically forbidden:** To actually corrupt the data, environmental noise would have to create or destroy a double bond out of thin air. In a neutral, closed conjugated framework, this would require ripping apart the local valency and forcing high-energy charged defects ($C^+$ or $C^-$)—a catastrophic electrostatic penalty that thermal noise at ambient temperature cannot spontaneously pay.  
+
+The physical probability of a logical error occurring along the nanotube is therefore virtually zero. From an engineering standpoint, carbon nanotubes form an inherently self-checking, self-healing **ballistic data bus**.  
 
 ---
 
@@ -94,16 +106,18 @@ While the nanotube transports data unarily (represented by the collective intege
 
 How do we bridge these two computational domains?  
 
-The solution is conceptually elegant: **we terminate both ends of the nanotube with a Quantum Adder (Population Counter).**  
+The solution is conceptually elegant: **we terminate both ends of the nanotube with a Quantum Adder:**  
 
-```
- [Binary Input] ---> | Inverted Adder | ===( Unary Nanotube Bus )===> | Direct Adder | ---> [Binary Output]  
-```
+![](nanotube-symbol.png){width=800px fig-align="center}
 
 * **Direct Direction (Unary $\rightarrow$ Binary):**  
-  At the receiving end, the terminal carbon bonds feed into a molecular quantum adder. The circuit sums the active double bonds and outputs the result as a standard, compact binary integer ($\sum \text{bonds} \rightarrow \text{Binary}$).  
+  At the right end, the terminal carbon bonds feed into a molecular quantum adder. The circuit sums the active double bonds and outputs the result as a standard, compact binary integer ($\sum \text{bonds} \rightarrow \text{Binary}$).  
 * **Reverse Direction (Binary $\rightarrow$ Unary Superposition):**  
-  At the transmitting end, we deploy the exact same adder in reverse! Feeding a binary integer (say, `2`) into the output of an inverted adder causes the network to settle into a **coherent quantum superposition of all possible unary arrangements** that contain exactly two double bonds across the nanotube’s circumference.  
+  At the left end, we deploy the exact same adder in reverse! Feeding a binary integer into the output of an inverted adder causes the network to settle into a **coherent quantum superposition of all possible unary arrangements** that contain the same amount of double bonds across the nanotube’s circumference.  
+
+By employing an adder on one end and an identical reversed adder at the other end, the communication channel achieves perfect physical reciprocity.  
+
+In telecommunications, this geometric symmetry guarantees seamless impedance matching, suppresses reflection echoes, and naturally undoes transmission dispersion. The receiver acts as the time-reversed mirror of the transmitter, creating a self-correcting, natively bidirectional quantum link.  
 
 ---
 
@@ -128,11 +142,13 @@ By bundling several small unary channels side-by-side, we unlock immense advanta
 
 Beyond serving as on-chip inter-core data buses, carbon nanotubes possess extraordinary physical properties that make them prime candidates for building a macroscopic **Quantum Internet**:  
 
-1. **Ballistic Room-Temperature Transport:** Electrons within metallic single-walled carbon nanotubes (SWCNTs) travel ballistically—meaning they move without scattering against impurities—over distances of hundreds of micrometers at room temperature.  
+1. **Ballistic Room-Temperature Transport:** Electrons within metallic single-walled carbon nanotubes (SWCNTs) travel ballistically—meaning they move without scattering.  
 2. **Native Telecom-Band Photon Emitters:** Carbon nanotubes can be engineered to act as bright, room-temperature **single-photon sources** emitting directly within the standard telecommunication infrared bands ($1.3\ \mu\text{m}$ to $1.55\ \mu\text{m}$). This enables a molecular CCC processor to optically couple its internal protobit states directly into existing global fiber-optic networks.  
 3. **Mechanical and Chemical Robustness:** Possessing a tensile strength a hundred times greater than steel, carbon nanotubes can bridge macroscopic distances, span across hostile chemical environments, and link physically separated cryogenic or room-temperature quantum computing clusters.  
 
 Carbon nanotubes are not merely passive structural tubes. In the Conjugated Carbon Computing architecture, they provide the resilient, self-healing arteries that have the potential to connect microscopic molecular processors into planet-scale quantum networks.  
+
+It points toward a profound transformation in how we conceptualize hardware: **a future where the transmission cable becomes every bit as intelligent, adaptive, and computationally capable as the processor itself.**  
 
 ---
 
