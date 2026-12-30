@@ -221,11 +221,17 @@ class TransitionMatrix:
                     row_label = "~" if rows_n == 1 else get_label(r_idx, row_bits, row_labels)
                     row_cells.append(row_label)
                 
+                tol = 10**(-precision)
                 for c_idx in active_cols:
                     val = dense[r_idx, c_idx]
-                    if val == 0: row_cells.append("0") 
-                    elif val == 1: row_cells.append("1")
-                    else: row_cells.append(f"{val:.{precision}g}")
+                    if np.isclose(val, 0.0, atol=tol): 
+                        row_cells.append("0") 
+                    elif np.isclose(val, 1.0, atol=tol): 
+                        row_cells.append("1")
+                    elif np.isclose(val, -1.0, atol=tol): 
+                        row_cells.append("-1")
+                    else: 
+                        row_cells.append(f"{val:.{precision}g}")
                 
                 tex += " & ".join(row_cells) + " \\\\ "
     
@@ -242,76 +248,248 @@ class TransitionMatrix:
     def _repr_latex_(self):
         """Internal hook for Jupyter to render LaTeX automatically."""
         return self.to_katex().data
-    
-    def to_qubit(self):
-        """Convert the 1X8 transition matrix into a qubit ket"""
-        matrix = self.matrix
-        if matrix.shape[0] != 1 or matrix.shape[1] != 8:
-            raise ValueError(f"Invalid dimension: matrix must be 1 X 8.")
-        
-        # Replace all double indices with single-step indices
-        d0 = (matrix[0,0] - matrix[0,1])
-        d1 = (matrix[0,2] - matrix[0,3])
-        d2 = (matrix[0,4] - matrix[0,5])
-        d3 = (matrix[0,6] - matrix[0,7])
-        gamma = np.sqrt(d0*d0 + d1*d1 + d2*d2 + d3*d3)
-
-        if gamma <= 0:
-            raise ValueError(f"Invalid transition matrix describing a zero probability qubit.")
-        
-        # (Please keep in mind that the qubit matrices are defined as 1X2 for use in left-to-right notation.
-        qubit = np.array([[complex(d0, d1) / gamma, complex(d2, d3) / gamma]])
-        
-        return qubit
-
 
     @classmethod
     def from_qubit(cls, qubit):
-        """Convert the qubit into a 1X8 transition matrix"""
-        if qubit.shape[0] != 1 or qubit.shape[1] != 2:
-            raise ValueError(f"Invalid dimension: matrix must be 1 X 2.")
+        """
+        Compiles a continuous complex qubit into an 8-channel TransitionMatrix
+        using the Direct Pauli-Aligned Protobit Bus (Px (x) Py (x) Pz).
         
-        x=qubit[0,0].real
-        if x>=0:
-            b0 = x
-            b1 = 0.
+        Protobit 0 (MSB): Pauli X [ (1-x)/2, (1+x)/2 ]
+        Protobit 1 (Mid): Pauli Y [ (1-y)/2, (1+y)/2 ]
+        Protobit 2 (LSB): Pauli Z [ (1-z)/2, (1+z)/2 ]
+        """
+        if not isinstance(qubit, np.ndarray):
+            qubit = np.array(qubit, dtype=complex)
+
+        # Handle both column (2, 1) and row (1, 2) vectors
+        if qubit.shape == (2, 1):
+            c0, c1 = qubit[0, 0], qubit[1, 0]
+        elif qubit.shape == (1, 2):
+            c0, c1 = qubit[0, 0], qubit[0, 1]
+        elif qubit.ndim == 1 and len(qubit) == 2:
+            c0, c1 = qubit[0], qubit[1]
         else:
-            b0 = 0.
-            b1 = -x
+            raise ValueError(f"Invalid qubit shape: Expected 2 elements, received {qubit.shape}.")
 
-        x=qubit[0,0].imag
-        if x>=0:
-            b2 = x
-            b3 = 0.
-        else:
-            b2 = 0.
-            b3 = -x
+        # 1. Normalize qubit
+        norm_sq = np.abs(c0)**2 + np.abs(c1)**2
+        if norm_sq <= 0:
+            raise ValueError("Cannot compile a zero-norm qubit state.")
+        c0, c1 = c0 / np.sqrt(norm_sq), c1 / np.sqrt(norm_sq)
 
-        x=qubit[0,1].real
-        if x>=0:
-            b4 = x
-            b5 = 0.
-        else:
-            b4 = 0.
-            b5 = -x
+        # 2. Extract Bloch coordinates: x, y, z in [-1, 1]
+        # x = 2*Re(c0* . c1), y = 2*Im(c0* . c1), z = |c0|^2 - |c1|^2
+        x = float(2.0 * np.real(np.conj(c0) * c1))
+        y = float(2.0 * np.imag(np.conj(c0) * c1))
+        z = float(np.abs(c0)**2 - np.abs(c1)**2)
 
-        x=qubit[0,1].imag
-        if x>=0:
-            b6 = x
-            b7 = 0.
-        else:
-            b6 = 0.
-            b7 = -x
+        # Clamp against floating point precision noise
+        x = np.clip(x, -1.0, 1.0)
+        y = np.clip(y, -1.0, 1.0)
+        z = np.clip(z, -1.0, 1.0)
 
-        sum = b0 + b1 + b2 + b3 + b4 + b5 + b6 + b7
+        # 3. Form 1-bit marginal distributions: P_alpha = [(1 - r)/2, (1 + r)/2]
+        p_x = np.array([(1.0 - x) / 2.0, (1.0 + x) / 2.0], dtype=float)  # Line 0 (MSB)
+        p_y = np.array([(1.0 - y) / 2.0, (1.0 + y) / 2.0], dtype=float)  # Line 1 (Middle)
+        p_z = np.array([(1.0 - z) / 2.0, (1.0 + z) / 2.0], dtype=float)  # Line 2 (LSB)
 
-        if sum <= 0:
-            raise ValueError(f"Invalid matrix describing a zero probability qubit.")
-        
-        matrix = sparse.csr_matrix([b0,b1,b2,b3,b4,b5,b6,b7]/sum, dtype=float)      
+        # 4. Joint Kronecker Tensor Product: P = P_x (x) P_y (x) P_z
+        # Bit order [b0, b1, b2] = [X, Y, Z]
+        p_joint = np.kron(p_x, np.kron(p_y, p_z))
 
-        return cls(matrix)
+        return cls(sparse.csr_matrix(p_joint.reshape(1, 8)))
     
+    def to_qubit(self):
+        """
+        Reconstructs the continuous complex qubit column vector from the 8-channel TransitionMatrix
+        using the Pauli-aligned convention:
+          - Protobit 0 (MSB): Pauli X
+          - Protobit 1 (Mid): Pauli Y
+          - Protobit 2 (LSB): Pauli Z
+        """
+        if self.matrix.shape != (1, 8):
+            raise ValueError(f"Reconstruction requires an 8-channel state vector (1x8). Received {self.matrix.shape}.")
+
+        p = self.matrix.toarray().flatten()
+
+        # Reshape to a 2x2x2 cube indexed by [b0, b1, b2] = [X, Y, Z]
+        cube = p.reshape((2, 2, 2))
+
+        # Marginal along X: x = P(b0=1) - P(b0=0)
+        prob_x0 = float(np.sum(cube[0, :, :]))
+        prob_x1 = float(np.sum(cube[1, :, :]))
+        x = prob_x1 - prob_x0
+
+        # Marginal along Y: y = P(b1=1) - P(b1=0)
+        prob_y0 = float(np.sum(cube[:, 0, :]))
+        prob_y1 = float(np.sum(cube[:, 1, :]))
+        y = prob_y1 - prob_y0
+
+        # Marginal along Z: z = P(b2=1) - P(b2=0)
+        prob_z0 = float(np.sum(cube[:, :, 0]))
+        prob_z1 = float(np.sum(cube[:, :, 1]))
+        z = prob_z1 - prob_z0
+
+        # Clamp against numerical drift to ensure it stays on/inside the unit sphere
+        norm_r = np.sqrt(x*x + y*y + z*z)
+        if norm_r > 1.0:
+            x, y, z = x / norm_r, y / norm_r, z / norm_r
+
+        # Reconstruct complex amplitudes:
+        # Since |0> has z = +1, |c0|^2 = (1 + z)/2
+        # Since |1> has z = -1, |c1|^2 = (1 - z)/2
+        mag0 = np.sqrt(max(0.0, (1.0 + z) / 2.0))
+        mag1 = np.sqrt(max(0.0, (1.0 - z) / 2.0))
+        
+        # Azimuthal phase in X-Y plane
+        phi = np.arctan2(y, x)
+
+        c0 = complex(mag0, 0.0)
+        c1 = complex(mag1 * np.cos(phi), mag1 * np.sin(phi))
+
+        return np.array([[c0], [c1]])
+
+    def measure_as_qubit(self, basis: str = 'Z'):
+        """
+        Samples a quantum measurement outcome ('0' or '1') along the chosen Pauli axis:
+          - 'X': Read Protobit 0 (b0) -> Outcome '0' is |+> (b0=1), Outcome '1' is |-> (b0=0)
+          - 'Y': Read Protobit 1 (b1) -> Outcome '0' is |+i> (b1=1), Outcome '1' is |-i> (b1=0)
+          - 'Z': Read Protobit 2 (b2) -> Outcome '0' is |0> (b2=1), Outcome '1' is |1> (b2=0)
+        """
+        basis = basis.upper()
+        if basis not in ('X', 'Y', 'Z'):
+            raise ValueError(f"Invalid basis: '{basis}'. Must be 'X', 'Y', or 'Z'.")
+
+        p = self.matrix.toarray().flatten()
+        cube = p.reshape((2, 2, 2))
+
+        # Outcome '0' corresponds to the positive eigenvalue along that axis (bit value 1 in our encoding)
+        # Outcome '1' corresponds to the negative eigenvalue along that axis (bit value 0 in our encoding)
+        if basis == 'X':
+            prob_outcome_0 = float(np.sum(cube[1, :, :]))  # b0 = 1 (+X)
+        elif basis == 'Y':
+            prob_outcome_0 = float(np.sum(cube[:, 1, :]))  # b1 = 1 (+Y)
+        elif basis == 'Z':
+            prob_outcome_0 = float(np.sum(cube[:, :, 1]))  # b2 = 1 (+Z = |0>)
+
+        prob_outcome_0 = np.clip(prob_outcome_0, 0.0, 1.0)
+        prob_outcome_1 = 1.0 - prob_outcome_0
+
+        return np.random.choice(['0', '1'], p=[prob_outcome_0, prob_outcome_1])
+
+    @classmethod
+    def from_quantum_gate(cls, U):
+        """
+        Universally compiles an arbitrary N-qubit unitary gate U (2^N x 2^N)
+        into a strictly positive, stochastic TransitionMatrix (8^N x 8^N)
+        using the Pauli-aligned convention:
+          - Protobit 0 (MSB): Pauli X
+          - Protobit 1 (Mid): Pauli Y
+          - Protobit 2 (LSB): Pauli Z
+        """
+        import itertools
+        U = np.array(U, dtype=complex)
+        dim = U.shape[0]
+        if U.shape != (dim, dim) or (dim & (dim - 1) != 0) or dim < 2:
+            raise ValueError(f"U must be a square matrix of dimension 2^N. Received shape {U.shape}.")
+
+        num_qubits = int(math.log2(dim))
+        total_protobits = 3 * num_qubits
+        matrix_size = 2**total_protobits  # 8^N
+
+        # Canonical Pauli matrices in order: X, Y, Z
+        I2 = np.eye(2, dtype=complex)
+        s_x = np.array([[0, 1], [1, 0]], dtype=complex)
+        s_y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+        s_z = np.array([[1, 0], [0, -1]], dtype=complex)
+        paulis = [s_x, s_y, s_z]
+
+        # Table of 8 sign coordinates for 1 qubit: [X, Y, Z]
+        # Bit 0 -> -1.0, Bit 1 -> +1.0
+        # Indices: b0 (MSB)=X, b1 (Mid)=Y, b2 (LSB)=Z
+        signs_1q = np.zeros((8, 3), dtype=float)
+        for idx in range(8):
+            b0 = (idx >> 2) & 1  # X (MSB)
+            b1 = (idx >> 1) & 1  # Y (Middle)
+            b2 = (idx >> 0) & 1  # Z (LSB)
+            signs_1q[idx] = [-1.0 if b0 == 0 else 1.0,
+                             -1.0 if b1 == 0 else 1.0,
+                             -1.0 if b2 == 0 else 1.0]
+
+        # -------------------------------------------------------------
+        # 1-Qubit Fast Analytical Path
+        # -------------------------------------------------------------
+        if num_qubits == 1:
+            U_dag = U.conj().T
+            R = np.zeros((3, 3), dtype=float)
+            for i in range(3):
+                for j in range(3):
+                    val = 0.5 * np.trace(paulis[i] @ U @ paulis[j] @ U_dag)
+                    R[i, j] = float(np.real(val))
+
+            T = np.zeros((8, 8), dtype=float)
+            for j in range(8):
+                # Rotated Bloch coordinates
+                w = R @ signs_1q[j]
+                for k in range(8):
+                    s_out = signs_1q[k]
+                    px = (1.0 + s_out[0] * w[0]) / 2.0
+                    py = (1.0 + s_out[1] * w[1]) / 2.0
+                    pz = (1.0 + s_out[2] * w[2]) / 2.0
+                    # Projection on non-negative probabilities
+                    T[j, k] = max(0.0, px * py * pz)
+
+            # Row normalization
+            row_sums = T.sum(axis=1, keepdims=True)
+            row_sums[row_sums == 0] = 1.0
+            T = T / row_sums
+            return cls(sparse.csr_matrix(T))
+
+        # -------------------------------------------------------------
+        # N-Qubit General Liouville Path (N >= 2)
+        # -------------------------------------------------------------
+        signs_N = np.zeros((matrix_size, 3 * num_qubits), dtype=float)
+        for idx in range(matrix_size):
+            for q in range(num_qubits):
+                shift = 3 * (num_qubits - 1 - q)
+                sub_idx = (idx >> shift) & 7
+                signs_N[idx, 3*q : 3*q + 3] = signs_1q[sub_idx]
+
+        U_dag = U.conj().T
+        T = np.zeros((matrix_size, matrix_size), dtype=float)
+
+        for j in range(matrix_size):
+            s_in = signs_N[j]
+            rho_j = np.array([[1.0]], dtype=complex)
+            for q in range(num_qubits):
+                sx, sy, sz = s_in[3*q], s_in[3*q+1], s_in[3*q+2]
+                rho_q = 0.5 * (I2 + sx * s_x + sy * s_y + sz * s_z)
+                rho_j = np.kron(rho_j, rho_q)
+
+            rho_evolved = U @ rho_j @ U_dag
+
+            # Coordinates of output along each axis
+            w_out = np.zeros(3 * num_qubits, dtype=float)
+            for q in range(num_qubits):
+                for axis_idx, sigma in enumerate(paulis):
+                    op = np.array([[1.0]], dtype=complex)
+                    for k in range(num_qubits):
+                        op = np.kron(op, sigma if k == q else I2)
+                    w_out[3*q + axis_idx] = float(np.real(np.trace(op @ rho_evolved)))
+
+            for k in range(matrix_size):
+                s_out = signs_N[k]
+                prob = 1.0
+                for d in range(3 * num_qubits):
+                    prob *= (1.0 + s_out[d] * w_out[d]) / 2.0
+                T[j, k] = max(0.0, prob)
+
+        # Row normalization
+        row_sums = T.sum(axis=1, keepdims=True)
+        row_sums[row_sums == 0] = 1.0
+        T = T / row_sums
+        return cls(sparse.csr_matrix(T))
     
     @classmethod
     def from_resonances(cls, resonances: list):
